@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 01, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 01, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">AirwayView: Learning to Improve and Hold Decision-Sufficient Views at Airway Junctions</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Reliable visualization of competing airway branches can help clinicians interpret the route toward peripheral pulmonary lesions during robotic bronchoscopy. Existing navigation policies emphasize reaching or entering a branch, leaving the local adjustment and stopping needed for an informative junction view underexplored. We formulate decision-sufficient junction viewing as a local active-perception primitive that adjusts the view between junction arrival and branch entry. AirwayView uses a causal visual policy that predicts three-axis corrective motion and an explicit sufficiency-based hold decision, with anchor-relative preference as auxiliary supervision. We further refine the policy through expert-driven collections that first revisit demonstrated junctions and then broaden the viewpoint distribution. On development replay, junction-diverse refinement improves sufficiency area under the precision-recall curve (AUPRC) from 0.44 to 0.78 and reaches a stopping F1 of 0.79. In 60 policy-controlled phantom trials spanning four junctions unseen during training and three nominal starts, task success increases from 0/12 to 6/12 and 11/12 across the three training stages, while temporal behavior cloning (BC) and a Robotics Transformer 1 (RT-1) baseline achieve 0/12. Closed-loop trajectories show that successful adjustment requires corrective bending followed by appropriate stopping. These results support decision-sufficient viewpoint adjustment as a useful intermediate primitive for robotic bronchoscopy.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：可靠地显示竞争性气道分支可帮助临床医生在机器人支气管镜检查中解读通往周围肺部病变的路径。现有导航策略侧重于到达或进入某个分支，而对在到达分支与进入分支之间为获得信息丰富的分叉视图所需的局部调整和停止操作探索不足。我们将决策充分的分叉观察定义为一种局部主动感知原语，用于在分叉到达与分支进入之间调整视图。AirwayView 采用因果视觉策略，预测三轴修正运动并做出基于充分性的显式保持决策，同时以锚点相对偏好作为辅助监督。我们进一步通过专家驱动采集来优化策略，首先重新访问已演示的分叉，然后扩展视角分布。在开发集回放上，分叉多样性优化将充分性精确率-召回率曲线下面积（AUPRC）从 0.44 提高到 0.78，并达到 0.79 的停止 F1 分数。在 60 次策略控制的体模试验中，覆盖了训练期间未见过的四个分叉和三种标称起点，任务成功率在三个训练阶段中从 0/12 提高到 6/12 和 11/12，而时间行为克隆（BC）和 Robotics Transformer 1（RT-1）基线均为 0/12。闭环轨迹表明，成功的调整需要先进行修正弯曲，然后适当停止。这些结果支持将决策充分的视角调整作为机器人支气管镜检查中一种有用的中间原语。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: AirwayView introduces a local active-perception primitive for robotic bronchoscopy that adjusts and holds an informative view at airway junctions before entering a branch, using a causal visual policy and sufficiency-based stop decision. It improves task success from 0/12 to 11/12 in phantom trials, outperforming behavior cloning and RT-1 baselines.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: AirwayView 针对机器人支气管镜检查中的气道分叉处，提出一种局部主动感知策略：在进入目标分支前调整并保持足够信息量的视野。该方法利用因果视觉策略和充分性停止决策，在体模试验中将任务成功率从 0/12 提升至 11/12，优于行为克隆和 RT-1 基线。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.41256v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Chi Kit Ng, Lintao Song, Jinsong Lin, Xinxin Liu, Ho Yin Chim, Zhiqing Tang, Tianao Ren, Sze Hang Ng, Hongliang Ren</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PHASE: Pairing History and Anchoring Surgical Evidence for Vision Language Video Understanding</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Temporal experts can give surgical vision-language models (VLMs) phase evidence distilled from preceding video, but this evidence is only as reliable as the history behind it. Smoke, recording gaps and segment boundaries routinely leave that history stale, mismatched or missing, and a corrupted history can mislead the expert more than having no history at all. We observe that such failures never change the current clip or its phase label. Building on this invariance, PHASE anchors training on each clip--label pair and pairs true with disturbed histories at two stages. A History-aware Phase Expert learns to predict the same label under both histories, and the VLM is adapted on case-isolated expert scores that present every clip under both conditions. On CholecT50, PHASE achieves the highest accuracy and case-averaged F1 among temporal, expert-only and image-only VLM baselines, reaching 75.21% F1 on clean and 71.33% on synthetic-smoke inputs. Matched retraining identifies paired expert training as the largest contributor and shows that per-window pairing outperforms globally balanced exposure. The trained recognizer also keeps its predictions when history is removed or replaced at inference. Anchoring on the invariant clip thus turns unreliable history from a deployment hazard into a training signal.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 时间专家可以为手术视觉语言模型（VLM）提供从先前视频中提炼出的阶段证据，但这种证据的可靠性完全取决于其背后的历史信息。烟雾、记录中断和分段边界经常导致这些历史信息过时、不匹配或缺失，而受损的历史信息比完全没有历史信息更容易误导专家。我们观察到，这类失败永远不会改变当前片段或其阶段标签。基于这一不变性，PHASE将训练锚定在每个片段-标签对上，并在两个阶段将真实历史与受干扰历史配对。一个具有历史意识的阶段专家学会在两种历史下预测相同的标签，VLM则在按病例隔离的专家评分上进行适配，使每个片段在两种条件下都被呈现。在CholecT50上，PHASE在时间专家、仅专家和仅图像VLM基线中取得了最高的准确率和病例平均F1，在干净输入上达到75.21%的F1，在合成烟雾输入上达到71.33%。匹配重训练表明，配对专家训练是最大的贡献因素，并且逐窗口配对优于全局均衡暴露。训练后的识别器在推理时移除或替换历史信息后仍能保持其预测。因此，锚定于不变的片段将不可靠的历史信息从部署隐患转化为训练信号。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: PHASE introduces a history-aware training strategy for surgical vision-language models that anchors on the invariance of current clip-label pairs and pairs true with disturbed histories, making phase evidence robust to unreliable video history. It achieves state-of-the-art results on CholecT50 under both clean and synthetic-smoke conditions.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: PHASE 提出了一种面向手术视觉语言模型的历史感知训练策略，利用当前片段与标签之间的不变性，将真实历史与扰动历史配对训练，使手术相位证据对不可靠的视频历史更加鲁棒，并在 CholecT50 的干净与合成烟雾条件下取得了最优结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.40620v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ziyan Chen, Sihang Zhao, Taoyu Wu, Yiyi Miao, Zhengyong Jiang, Jionglong Su, Limin Yu, Zhe Tang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">From Actions to Reactions: Learning Instrument-Conditioned Tissue Geometry for Surgical World Modeling</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Surgical world models predict future surgical observations from visual history and instrument actions, supporting surgical simulation and robot learning. However, existing approaches often prioritize instrument motion and visual fidelity, leaving the resulting tissue reactions implicit in video synthesis. We present SurgReact, a surgical world model that explicitly models tissue reactions before generating future video. Our key idea is to predict tissue responses as pointmaps, allowing deformation to be directly learned and supervised before appearance synthesis. SurgReact first forecasts instrument trajectories and transports the observed instrument surface to construct future instrument pointmaps. An action-conditioned tissue reaction predictor then combines future instrument geometry with historical tissue observations, constructs a geometric reference, and learns coordinate refinements to capture how tissue reacts to instrument motion. The resulting pointmaps guide video generation, while teacher--student distillation helps the generator use imperfect predicted geometry. Experiments demonstrate state-of-the-art video quality and instrument--tissue interaction fidelity on the evaluated benchmarks. Furthermore, SurgReact-generated data improves downstream policy performance, demonstrating its value as a source of training experience for robot learning.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：手术世界模型根据视觉历史和执行器动作预测未来的手术观测结果，支持手术模拟和机器人学习。然而，现有方法往往优先考虑器械运动和视觉保真度，将由此产生的组织反应隐含在视频合成中。我们提出SurgReact，一种显式建模组织反应后再生成未来视频的手术世界模型。我们的核心思想是将组织反应预测为点图（pointmaps），从而在表观合成之前直接学习变形并施加监督。SurgReact首先预测器械轨迹，并迁移观测到的器械表面以构建未来的器械点图。随后，一个动作条件的组织反应预测器将未来器械几何与历史组织观测相结合，构建几何参考，并学习坐标细化以捕捉组织对器械运动的响应方式。由此得到的点图引导视频生成，同时师生蒸馏帮助生成器利用不完美的预测几何。实验表明，在评估基准上，所提方法在视频质量以及器械-组织交互保真度方面均达到最优性能。此外，SurgReact生成的数据能够提升下游策略性能，证明了其作为机器人学习训练经验来源的价值。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: SurgReact is a surgical world model that explicitly predicts tissue reactions as pointmaps before generating future video, conditioned on instrument actions, and uses these geometric predictions to guide video generation and provide training data for robot learning.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: SurgReact 是一种手术世界模型，在生成未来视频之前先以点图形式显式预测组织反应，并以手术器械动作为条件，利用这些几何预测来引导视频生成，为机器人学习提供训练数据。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.39936v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Haoran Shi, Zhixin Wu, Chenxi Zheng, Cheng Xu, Qiang Huang, Shengfeng He, Yangyang Xu, Jun Yu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">A 7-DOF PAM-Driven Anthropomorphic Arm with Load-Adaptive, History-Aware Neural Control</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Pneumatic artificial muscle (PAM)-driven manipulators combine rigid-link kinematics with compliant soft actuation, but control is difficult because elongation depends on load, motion history, specimen variation, and long-term drift. We present a 7-DOF anthropomorphic pneumatic arm reproducing the shoulder--elbow--wrist chain and DANC, a Dual-Channel Adaptive Neural Controller for load-adaptive, history-aware PAM control. Twenty-two custom-fabricated multi-fiber PAMs arranged in antagonistic groups across three spherical joints drive the arm. Actuator and joint characterization links pressure--load--elongation behavior to torque, stiffness, and workspace, showing how actuator-level uncertainty accumulates in full-arm motion. DANC combines load-conditioned pressure inference using elongation history and target preview, adaptive mass-equivalent load estimation, and rapid stiffness-ratio calibration for cross-specimen transfer without retraining. Single-PAM experiments demonstrate tracking under 0--8 kg and changing loads. At 5 kg, 10-mm-step rise and 5% settling times are 0.17 and 0.62 s. Its second-order-reference-normalized time ratios are lowest among comparable published cases; ablations support its design. The 3-DOF joint tracks star-shaped paths with a best RMSE of 6.7 mm; the full arm executes coordinated 7-DOF motion with maximum sampled end-effector errors of 34.9 mm and 2.74$^\circ$. Additional tests cover one-PAM tracking after 12 months, arm operation after removing one PAM, and drag-following interaction.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+气动人工肌肉（PAM）驱动的机械臂将刚性连杆运动学与柔顺软驱动相结合，但由于伸长量取决于负载、运动历史、个体差异及长期漂移，其控制十分困难。我们提出了一种7自由度拟人气动臂，复现肩—肘—腕链条，并配以DANC——一种用于负载自适应、历史感知型PAM控制的双通道自适应神经控制器。该臂由二十二根定制制造的多纤维PAM以拮抗组形式布置在三个球关节上驱动。驱动器和关节特性表征将压力—负载—伸长行为与力矩、刚度和工作空间联系起来，揭示了执行器层面的不确定性如何在整臂运动中累积。DANC结合了基于伸长历史和目标预览的负载条件压力推断、自适应等效质量负载估计，以及快速刚度比校准，实现跨样本迁移而无需重新训练。单PAM实验展示了在0–8 kg及变化负载下的跟踪性能。在5 kg负载下，10 mm阶跃上升时间和5%稳定时间分别为0.17 s和0.62 s。其二阶参考归一化时间比率在已发表的同类案例中最低；消融实验支持了其设计。3自由度关节跟踪星形路径的最佳RMSE为6.7 mm；整臂执行协调的7自由度运动，末端执行器最大采样误差为34.9 mm和2.74°。额外测试涵盖了单PAM在12个月后的跟踪、移除一根PAM后的臂运行，以及拖拽跟随交互。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper presents a 7-DOF anthropomorphic robotic arm driven by 22 custom pneumatic artificial muscles, controlled by a Dual-Channel Adaptive Neural Controller (DANC) that enables load-adaptive, history-aware PAM control. Experiments demonstrate fast step tracking, accurate joint trajectory following, and coordinated full-arm motion with modest end-effector errors.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文介绍了一种由22根定制气动人工肌肉驱动的7自由度拟人机械臂，并提出双通道自适应神经控制器（DANC），实现负载自适应和历史感知的PAM控制。实验表明其在阶跃跟踪、轨迹跟随和整臂协调运动方面表现良好。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7.5/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.41472v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Qiyao Wang, Zhonghan Lin, Yinglei Zhu, Qi Shao, Xin-Jun Liu, Huichan Zhao</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Controlling Pose, Trajectory, and Stiffness of PCC-Modeled Soft Arms with Virtual Model Control</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> How a soft continuum arm interacts with its environment depends on the configuration of its whole body and on how it responds to contact. Piecewise constant curvature (PCC) models describe this configuration compactly, but are mostly used to control the tip through inverse kinematics, while full-configuration controllers require a complete target shape, and those that shape interaction act at the tip or within a plane. We propose Virtual Model Control (VMC) for soft arms, which attaches virtual springs, dampers, and repulsive fields along the arm and maps their forces onto the actuators through the Jacobians of a PCC model, without inverse kinematics or a model of the environment. Changing only the virtual elements controls the full configuration and trajectory of a tendon-driven arm, as well as the stiffness and a bounded force at its tip. With hand-designed virtual mechanisms, the arm exploits, regulates, or avoids contact, also under teleoperation. In contact, the stiffness stays bounded by the arm's compliance, keeping interaction safe. Virtual Model Control thus offers an interpretable way to control the full pose of a soft robot arm and its response to contact.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：软体连续臂如何与其环境交互，取决于其整个身体的构型以及它对接触的响应方式。分段常曲率（PCC）模型能紧凑地描述这种构型，但主要被用于通过逆运动学控制末端，而全身构型控制器需要完整的目标形状，且那些塑造交互的控制器要么作用于末端，要么局限于平面内。我们提出将虚拟模型控制（VMC）用于软体臂，即沿臂身布置虚拟弹簧、阻尼器和排斥力场，并通过PCC模型的雅可比矩阵将这些力映射到执行器上，无需逆运动学或环境模型。仅改变虚拟元件即可控制绳驱动机器人臂的全身构型与轨迹，以及其末端的刚度和有界力。通过手工设计的虚拟机制，该臂能够利用、调节或避免接触，并且在遥操作下同样如此。在接触状态下，刚度始终受限于臂自身的柔顺性，从而保证交互安全。因此，虚拟模型控制为控制软体机器人臂的全身位姿及其对接触的响应提供了一种可解释的方法。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper proposes Virtual Model Control (VMC) for PCC-modeled soft continuum arms, using virtual springs, dampers, and repulsive fields mapped through Jacobians to control full arm pose, trajectory, stiffness, and bounded tip force without inverse kinematics or environment models.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文针对基于PCC模型的软体连续臂提出虚拟模型控制（VMC），通过雅可比矩阵将虚拟弹簧、阻尼器和排斥场映射到执行器，无需逆运动学或环境模型即可控制手臂的整体位姿、轨迹、刚度及受限末端力。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.40736v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Lorenzo Vignoli, Ittirath Wiwatwanont, Kyle L. Walker, Fulvio Forni, Josie Hughes</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">BioMed Harness: A Traceable, Self-Improving Agentic Platform for Liquid-Biopsy Biomarker Discovery and Patient Data Analytics</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Objective: To build a traceable multi-agent platform for breast-cancer liquid-biopsy research that supports biomarker discovery, evidence-grounded interpretation, controlled execution, and measured self-improvement of its own workflow.
+  Methods: Biomarker-discovery agents coordinate modality-specific preprocessing, candidate screening, sparse modeling and evidence-based interpretation. A knowledge system combines a large-language-model wiki with keyword, vector and graph retrieval. A harness manages tools, execution state and provenance, and a regularized recursive self-improvement procedure revises the harness through bounded edits and measured retention. Patient-analysis agents link matched molecular and clinical records into research reports for physician review.
+  Results: Three public cohorts comprising 821 samples or individual records were analyzed. Semantic-understanding accuracy of the knowledge system was 92.5%, compared with approximately 66.5% for a conventional knowledge base. In an expanded evaluation, self-improvement raised execution scores by approximately 23%, 41% and 47% on development, held-out and out-of-distribution tasks. The patient-analysis agents produced 78 research reports from three matched-patient cohorts.
+  Conclusions: The platform combines biomarker investigation, source-linked interpretation, traceable execution and measured workflow improvement, and establishes methodological feasibility. Clinical validity is not claimed.
+  Significance: The work shows how agent workflows for biomedical discovery can be made inspectable and improvable without changing the analytical tools or the underlying model.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：目的：构建一个可追踪的乳腺癌液体活检研究多智能体平台，支持生物标志物发现、基于证据的解读、受控执行以及自身工作流程的可量化改进。方法：生物标志物发现智能体协调模态特异性预处理、候选筛选、稀疏建模和基于证据的解读。知识系统将大语言模型维基与关键词检索、向量检索和图检索相结合。管理体系（harness）管理工具、执行状态和来源信息，并通过有界编辑和可量化保留的正则化递归自我改进程序来修订该体系。患者分析智能体将匹配的分子与临床记录关联起来，生成研究报备供医生审阅。结果：分析了包含821份样本或个体记录的三项公共队列。知识系统的语义理解准确率为92.5%，而传统知识库约为66.5%。在扩展评估中，自我改进使开发集、留出集和分布外任务的执行分数分别提高了约23%、41%和47%。患者分析智能体从三个匹配患者队列生成了78份研究报备。结论：该平台将生物标志物研究、来源关联解读、可追踪执行和可量化工作流程改进相结合，确立了方法学可行性。不声称具有临床有效性。意义：本工作展示了如何在不变更分析工具或底层模型的情况下，使生物医学发现智能体工作流程变得可检查且可改进。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: A traceable, self-improving multi-agent platform for breast-cancer liquid-biopsy biomarker discovery, combining modality-specific preprocessing, sparse modeling, LLM-wiki retrieval, provenance-aware execution, and bounded recursive self-improvement. It was evaluated on 821 samples/records, showing improved semantic understanding and execution scores, and generated 78 research reports, though it does not claim clinical validity.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 一个用于乳腺癌液体活检生物标志物发现的可追踪、自改进多智能体平台，整合了多模态预处理、稀疏建模、LLM知识检索、可追溯执行和受限递归自改进。该平台在821例样本/记录上评估，显示出语义理解和执行分数的提升，并生成78份研究报告，但未声称临床有效性。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6.5/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.41288v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Sophia Y. Liu, Xiang Li</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">DLO-Anything: Towards a Foundation Model for Deformable Linear Objects</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Predicting the dynamics of deformable linear objects (DLOs) remains challenging due to varying physical properties and complex contact interactions. Existing physics-based and learned models often require object-specific calibration or adaptation, limiting their transferability. This paper introduces DLO-Anything, an approach toward a deep learning-based foundation model for DLO dynamics. A physics-conditioned transformer integrates DLO states, material properties, robot actions, and potential rigid and soft contacts through a unified token-based representation, supporting dynamics prediction and inverse parameter identification. A scalable simulation-based training pipeline generates diverse manipulation scenarios for model pretraining. An empirical scaling study examines generalization to unseen robot motions as a function of training data volume and motion diversity. The results reveal a diversity-dependent error floor: increasing the number of motion categories from one to eight reduces the prediction error over six-second autoregressive rollouts by 30%, while additional scenes of the same categories yield diminishing improvements. A joint empirical scaling law captures both effects, providing initial evidence for scalable, physics-conditioned DLO dynamics modeling.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：由于物理属性的多变性和复杂的接触交互，预测可变形线性物体（DLOs）的动力学仍然具有挑战性。现有的基于物理和学习的模型通常需要针对特定物体进行校准或适配，限制了其可迁移性。本文提出了 DLO-Anything，一种面向 DLO 动力学的基于深度学习的基础模型方法。该模型通过一个物理条件化的 Transformer，将 DLO 状态、材料属性、机器人动作以及潜在的刚性和软接触统一为基于令牌的表示，支持动力学预测和逆参数识别。一个可扩展的基于仿真的训练流程生成了多样化的操作场景，用于模型预训练。一项实证缩放研究考察了模型对未见机器人动作的泛化能力，并将其与训练数据量和动作多样性相关联。结果揭示了一个依赖多样性的误差下限：将动作类别从一种增加到八种，可将六秒自回归滚动预测的误差降低30%，而增加相同类别的场景仅带来递减的改进。一个联合经验缩放定律同时捕捉了这两种效应，为可扩展的、物理条件化的 DLO 动力学建模提供了初步证据。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: DLO-Anything proposes a physics-conditioned transformer foundation model for deformable linear object dynamics, using a unified token representation to handle states, material properties, actions, and contacts, plus a simulation training pipeline and scaling study showing data diversity matters more than scene quantity.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: DLO-Anything 提出了一种基于物理条件的 Transformer 基础模型，用于可变形线性物体的动力学预测；通过统一的 token 表示融合状态、材料属性、动作和接触信息，并借助仿真训练与缩放规律研究发现数据多样性比单纯增加场景量更关键。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(4/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(5/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2611.40763v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Ludwig Streloke, Matthias Lang, Christopher Straub, Lukas Zeh, Alexander Weilacher, Annalena Hartmann, Jörg Franke</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-03 00:07:49 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
