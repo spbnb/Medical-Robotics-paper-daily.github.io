@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 08, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 08, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Surface-Structured Deformation Graphs for Dynamic 3D Gaussian Splatting in Colonoscopy</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Dynamic three-dimensional (3D) reconstruction from colonoscopy video can support mucosal coverage assessment, retrospective review, and navigation. This is difficult because the wall deforms and folds within a narrow lumen. Existing dynamic 3D Gaussian Splatting methods predict deformation per Gaussian and regularize it over Euclidean neighborhoods, which is costly and couples opposite walls. We present ColonGraph, a dynamic Gaussian Splatting method that shares tissue motion along the colon surface through a sparse deformation graph. It links Gaussians by surface orientation and shared node support and lifts these links to a geodesic control-node graph. A shared network predicts motion at these nodes, message passing coordinates them, and learned blending transfers it to the Gaussians. Adaptive local nodes and bounded residuals recover fine deformation, and a time-conditioned appearance branch absorbs moving-light color changes. On DynamicColon, C3VDv2, and EndoMapper, ColonGraph achieved the highest peak signal-to-noise ratio and structural similarity and reduced the DynamicColon Chamfer distance by 76\% relative to ColonSplat, the strongest baseline. It also trained in less than half the time of ColonSplat, rendered at 72 frames per second on average, and used 1.76~GiB of peak training memory. These results show that sharing motion through a sparse surface-aware graph can improve rendering and geometric accuracy without the cost of per-Gaussian deformation fields. The code and video are available at https://github.com/pairs-lab/colonGS</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 基于结肠镜视频的动态三维重建可支持黏膜覆盖评估、回顾性检查和导航。由于狭窄管腔内的肠壁会发生形变和折叠，该任务具有挑战性。现有的动态三维高斯泼溅方法为每个高斯预测形变，并在欧几里得邻域上进行正则化，这既代价高昂，又会耦合相对壁面。我们提出ColonGraph，一种通过稀疏形变图沿结肠表面共享组织运动的动态高斯泼溅方法。它通过表面朝向和共享节点支撑来关联高斯，并将这些关联提升为测地线控制节点图。一个共享网络预测这些节点的运动，消息传递协调它们，学习型混合将运动传递给高斯。自适应局部节点和有界残差可恢复精细形变，时间条件外观分支则吸收移动光照引起的颜色变化。在DynamicColon、C3VDv2和EndoMapper上，ColonGraph取得了最高的峰值信噪比和结构相似性，并将DynamicColon的倒角距离相对于最强基线ColonSplat降低了76%。此外，其训练时间不到ColonSplat的一半，平均渲染速度达到每秒72帧，峰值训练内存占用为约1.76 GiB。这些结果表明，通过稀疏表面感知图共享运动，可以在不增加每个高斯形变场代价的情况下提高渲染和几何精度。代码和视频可在 https://github.com/pairs-lab/colonGS 获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents ColonGraph, a dynamic 3D Gaussian Splatting method for colonoscopy reconstruction that shares tissue motion via a sparse surface-aware deformation graph, improving rendering and geometric accuracy while reducing training cost compared to per-Gaussian deformation baselines.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出ColonGraph，一种用于结肠镜视频动态三维重建的3D高斯泼溅方法，通过稀疏表面感知变形图共享组织运动，在提升渲染和几何精度的同时降低训练成本。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.11546v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Van Bang Nguyen, Duc Manh Do, Xiem HoangVan, Thanh Nguyen Canh</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> In this paper, we present BiomedEureka, a self-improving agentic AI framework that aims to turn population-scale real-world patient data from passive observations into an active discovery engine. The key idea is to leverage real-world clinical outcomes as verifiable rewards in reinforcement learning, enabling a large language model (LLM) to efficiently explore the exponentially large hypothesis space and discover clinically meaningful patient subgroups and candidate mechanisms of action. To evaluate the efficacy of BiomedEureka, we conducted a case study on oncology at Providence, a large health system with 51 hospitals and over 1,000 clinics across seven U.S. states, constructing 51 cancer type-treatment cohorts from more than 36,000 patients spanning 8 cancer types and 29 drugs. BiomedEureka explored multimodal patient data, including clinical records, laboratory values, tumor genomic sequencing, immunohistochemistry, HLA typing, and tumor-microenvironment features derived from H&E pathology slides, to identify statistically supported associations that stratify patients by survival outcomes.
+  Initialized with a standard open-weight language model, BiomedEureka uses self-improving reinforcement learning to discover more than twice as many such associations as frontier models like GPT-6.2 Astra. A literature search of more than 332 million scientific documents found no prior report for 82% of BiomedEureka's statistically supported associations. These include a TP53/PD-L1-defined subgroup associated with longer survival on nab-paclitaxel compared to solvent-based paclitaxel in lung cancer; a previously unrecognized SMAD4-TCF7L2 prognostic interaction in colorectal cancer that was not apparent from either marker alone; and a three-biomarker combination of low tumor mutational burden and absence of FGF3 and RECQL4 alterations associated with longer survival on ribociclib in breast cancer.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 在本论文中，我们提出了BiomedEureka，一个自我改进的智能体AI框架，旨在将人群规模的真实世界患者数据从被动观察转化为主动发现引擎。其核心思想是利用真实世界临床结局作为强化学习中的可验证奖励，使大型语言模型（LLM）能够高效探索指数级庞大的假设空间，并发现具有临床意义的患者亚组及候选作用机制。为评估BiomedEureka的有效性，我们在Providence开展了一项肿瘤学案例研究——该医疗系统覆盖美国七个州，拥有51家医院和1000多家诊所——从超过36,000名患者中构建了涵盖8种癌症类型和29种药物的51个癌症类型-治疗队列。BiomedEureka探索了多模态患者数据，包括临床记录、实验室检查值、肿瘤基因组测序、免疫组织化学、HLA分型以及由H&E病理切片衍生的肿瘤微环境特征，以识别按生存结局对患者进行分层的有统计学支持的关联。
+  以标准开源权重语言模型为初始起点，BiomedEureka通过自我改进的强化学习发现的此类关联数量是GPT-6.2 Astra等前沿模型的两倍多。对超过3.32亿篇科学文献的检索发现，BiomedEureka有统计学支持的关联中有82%此前未被报道过。这些关联包括：在肺癌中，一个由TP53/PD-L1定义的亚组与白蛋白结合型紫杉醇相比溶剂型紫杉醇的更长的生存期相关；在结直肠癌中，一个此前未被识别的SMAD4-TCF7L2预后交互作用，该作用在单独分析任一标志物时均不显现；以及在乳腺癌中，一个由低肿瘤突变负荷且无FGF3和RECQL4变异组成的三标志物组合，与瑞博西尼治疗下更长的生存期相关。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents BioMedEureka, a self-improving agentic AI framework that uses real-world clinical outcomes as reinforcement learning rewards to guide an LLM in discovering patient subgroups and candidate mechanisms from multimodal oncology data; in a Providence case study it identifies many statistically supported associations, most of which are unreported in prior literature.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出BioMedEureka，一个自改进的代理式AI框架，以真实世界临床结果作为强化学习奖励，引导LLM从多模态肿瘤数据中发现患者亚群和候选机制；在Providence案例研究中发现大量统计学支持且多数文献未见报道的关联。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10515v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Alejandro Lozano, Jeya Maria Jose Valanarasu, Peniel Argaw, Timothy Ossowski, Cliff Wong, Naoto Usuyama, Maximilian Rokuss, Ryan D'Cunha, Akira Nishii, Brian Piening, Tristan Naumann, Serena Yeung-Levy, Carlo Bifulco, Hoifung Poon</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Residual-based Composite Adaptive Backstepping Control for Articulated Soft Robots with Uncertain Elastic Model</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Articulated soft robots aim to combine strength, motion accuracy, and proficient interaction capabilities in unstructured environments by embedding elastic elements in their actuators, either with fixed stiffness, as in Series Elastic Actuators, or with adjustable stiffness, as in Variable Stiffness Actuators. Model-based control approaches are essential to handle the resulting complex dynamics and ensure accuracy and predictability, but their performance is strongly affected by uncertainties in the elastic torque model, which is often not linear in its parameters, and by the lack of direct joint torque measurements. To address these issues, we propose a composite adaptive backstepping controller in which the uncertain elastic torque is projected onto a functional basis, yielding a linear parameterization suitable for adaptation, and its coefficients are updated online using a link-side momentum residual, thus requiring no joint torque sensors. Stability proofs are provided, and numerical simulations on different classes of elastic actuators demonstrate the effectiveness of the proposed approach. Experimental validation on a five-joint arm actuated by Agonistic-Antagonistic Variable Stiffness Actuators confirms its applicability in real-world scenarios.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：关节式软体机器人旨在通过在其执行器中嵌入弹性元件来组合强度、运动精度以及在非结构化环境中的熟练交互能力，这些弹性元件可以是固定刚度的（如串联弹性执行器），也可以是可调刚度的（如变刚度执行器）。基于模型的控制方法对于处理由此产生的复杂动力学并确保精度和可预测性至关重要，但其性能受到弹性力矩模型不确定性的强烈影响（该模型通常在其参数上非线性），且缺乏直接的关节力矩测量。为解决这些问题，我们提出了一种复合自适应反步控制器，其中不确定的弹性力矩被投影到函数基上，从而产生适合自适应的线性参数化，并且其系数使用连杆侧动量残差在线更新，因此无需关节力矩传感器。我们提供了稳定性证明，并在不同类别的弹性执行器上进行的数值模拟展示了所提方法的有效性。在由拮抗式变刚度执行器驱动的五关节手臂上进行的实验验证证实了其在现实场景中的适用性。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper proposes a composite adaptive backstepping controller for articulated soft robots with uncertain elastic torque models. The key idea is to project the elastic torque onto a functional basis for linear parameterization and update coefficients online using link-side momentum residuals, eliminating the need for joint torque sensors, with stability proofs, simulations, and experiments on a variable-stiffness-actuated arm.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文针对关节式软体机器人中不确定的弹性力矩模型，提出了一种复合自适应反步控制器。其核心是将弹性力矩投影到函数基上实现线性参数化，并利用连杆侧动量残差在线更新系数，从而无需关节力矩传感器；论文给出了稳定性证明，并通过仿真和变刚度驱动五关节臂实验验证了有效性。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10801v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Samuele Bordini, Riccardo Kristen Simi, Manuel Giuseppe Catalano, Alessandro De Luca, Antonio Bicchi, Giorgio Grioli</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Tracking in a Pneumatic Soft Robot with Learned Koopman Controllers: An Experimental Comparison</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Learned Koopman models are a common way to bring linear control tools to nonlinear systems. In this paper, we introduce an extension to a Koopman LQR framework and evaluate its efficacy in trajectory-tracking tasks for a pneumatic soft parallel robot driven by three McKibben muscles. To this end, we combined a fixed-gain LQR with a learned nonlinear feedforward, and tuned the LQR weights by Bayesian optimization on the robot. The controller was based on a learned delay-embedded Koopman model and a nonlinear static inverse model with radial basis functions. This controller was experimentally compared against a Koopman MPC on the same learned models, a reference Koopman LQR with linear feedforward, and a pure feedforward controller. On 12 held-out trajectories that were not used for tuning, the controller tracked as accurately as the Koopman MPC, with a mean position RMSE of 1.11 mm against 1.20 mm. Yet, since no online optimization was performed, computational effort was only one tenth of that of the Koopman MPC.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 学习型Koopman模型是将线性控制工具应用于非线性系统的常用方法。本文对Koopman LQR框架进行了扩展，并评估了其在三台McKibben肌肉驱动的气动软体并联机器人轨迹跟踪任务中的有效性。为此，我们将固定增益LQR与学习型非线性前馈相结合，并通过贝叶斯优化在机器人上调节LQR权重。控制器基于学习型延迟嵌入Koopman模型和采用径向基函数的非线性静态逆模型。我们将该控制器与基于相同学习模型的Koopman MPC、带线性前馈的参考Koopman LQR以及纯前馈控制器进行了实验对比。在12条不用于调参的留出轨迹上，该控制器的跟踪精度与Koopman MPC相当，平均位置RMSE为1.11 mm，而后者为1.20 mm。由于无需在线优化，其计算量仅为Koopman MPC的十分之一。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper extends Koopman LQR with a learned nonlinear feedforward and Bayesian-tuned LQR weights for trajectory tracking of a pneumatic soft parallel robot, and experimentally shows it matches Koopman MPC accuracy at one-tenth the computation cost.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文针对气动软体并联机器人的轨迹跟踪，提出在Koopman LQR中引入学习型非线性前馈并利用贝叶斯优化调节LQR权重；实验表明其跟踪精度与Koopman MPC相当，而计算量仅为后者的十分之一。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.09952v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Nikola Velimirović, Victoria Freiin von Schlotheim, Andrea Iannelli, C. David Remy</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Structured Intervention Modeling and Reinforcement Alignment for Cognitive Behavioral Therapy Counseling</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Amid persistent shortages in mental health services, large language models (LLMs) have emerged as promising tools for psychological counseling support. However, achieving principled, framework-aligned counseling remains challenging: existing LLM-synthesized datasets lack situational fidelity and professional intervention annotations, while standard prompting or supervised fine-tuning alone struggles to internalize structured therapeutic decision-making. To address this gap, we construct CBTDialog, a counseling dialogue dataset focused on Cognitive Behavioral Therapy (CBT), curated from recorded human-to-human counseling sessions and clinical teaching demonstrations and containing 81,486 utterances across counselor-client dialogues. Grounded in an authoritative CBT assessment tool and textbook, we provide a structured intervention annotation schema comprising two complementary dimensions: CBT skills capturing intervention goals and dialogue strategies describing how these goals are pursued. Building on this structured representation, we develop CBT-Counselor, a counselor model trained via two-stage supervised fine-tuning and reinforcement alignment to explicitly plan and constrain generation under CBT principles. Experiments validate the effectiveness of our approach in improving both CBT intervention competence and counseling response quality.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：在心理健康服务持续短缺的背景下，大型语言模型（LLMs）已成为心理 counseling 支持领域颇具潜力的工具。然而，实现有原则、符合框架的咨询仍然面临挑战：现有由LLM合成的数据集缺乏情境真实性和专业干预标注，而仅靠标准提示或监督微调难以内化结构化的治疗决策过程。为解决这一问题，我们构建了CBTDialog——一个专注于认知行为疗法（CBT）的咨询对话数据集，该数据集来源于录制的真人咨询会话和临床教学演示，包含 counselor-client 对话中的81,486条话语。基于权威的CBT评估工具和教科书，我们提供了一个结构化的干预标注方案，包含两个互补维度：捕捉干预目标的CBT技能，以及描述这些目标如何实现的对话策略。在此结构化表示的基础上，我们开发了CBT-Counselor，一种通过两阶段监督微调和强化对齐训练的咨询师模型，能够在CBT原则下显式地规划和约束生成过程。实验验证了我们的方法在提升CBT干预能力和咨询响应质量方面的有效性。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper introduces CBTDialog, a large CBT counseling dialogue dataset with structured intervention annotations, and CBT-Counselor, a counselor model trained via two-stage supervised fine-tuning and reinforcement alignment to improve principled CBT-based counseling.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文构建了包含结构化干预标注的CBT咨询对话数据集CBTDialog，并训练了CBT-Counselor模型，通过两阶段监督微调和强化对齐来提升符合认知行为疗法原则的咨询能力。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10964v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Wenjie Zheng, Qiming Xie, Jianfei Yu, Rui Xia</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PR-Agent: A Collaborative Multi-Agent System with Proposal-to-Resolution Reasoning for Few-Shot Medical Image Segmentation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Few-shot medical image segmentation (FSMIS) aims to segment unseen targets from only a few annotated examples. Existing training-free methods primarily rely on visual correspondence to transfer support annotations, making them vulnerable to appearance variations and visually similar distractors. Although multimodal large language models (MLLMs) provide semantic reasoning capabilities, directly applying them to training-free FSMIS is often unstable and susceptible to hallucinations. To address these limitations, we propose PR-Agent, a training-free collaborative multi-agent framework based on proposal-to-resolution reasoning. Rather than making open-ended spatial predictions, PR-Agent constructs compact slice and point proposals from support-guided visual evidence and employs MLLMs to resolve them through constrained reasoning. Four specialized agents collaborate on key-slice selection, target localization, segmentation, and verification. A verification-driven feedback mechanism further evaluates segmentation quality and support--query semantic consistency, enabling unreliable predictions to be iteratively corrected before error propagation. Extensive experiments on eleven tasks across three medical image datasets demonstrate that PR-Agent achieves state-of-the-art overall performance among training-free FSMIS methods and substantially outperforms existing MLLM-based segmentation agents.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 少样本医学图像分割（FSMIS）旨在仅利用少量标注示例分割未见目标。现有免训练方法主要依赖视觉对应关系传递支持标注，因而易受外观变化和视觉相似干扰物的影响。尽管多模态大语言模型（MLLMs）具备语义推理能力，但将其直接应用于免训练FSMIS往往不稳定且易产生幻觉。为解决上述局限，我们提出PR-Agent，一种基于提案到分辨率推理的免训练协作式多智能体框架。PR-Agent不进行开放式空间预测，而是从支持引导的视觉证据中构建紧凑的切片和点提案，并通过约束推理由MLLMs进行解析。四个专门智能体分别负责关键切片选择、目标定位、分割和验证。验证驱动的反馈机制进一步评估分割质量以及支持—查询语义一致性，使不可靠预测能够在错误传播之前得到迭代修正。在三个医学图像数据集上的十一项任务上进行的大量实验表明，PR-Agent在免训练FSMIS方法中取得了最先进的整体性能，并显著优于现有基于MLLM的分割智能体。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: PR-Agent introduces a training-free multi-agent framework for few-shot medical image segmentation, using proposal-to-resolution reasoning and verification-driven feedback to improve reliability over pure visual correspondence or MLLM approaches.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: PR-Agent 提出一种无需训练的多智能体框架，用于少样本医学图像分割，通过提案到解析的推理和验证反馈机制，提升分割稳定性并减少多模态大模型的幻觉问题。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10922v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zijie Shen, Aiwen Liu, Ahmad Muhammad, Chengguang Zhu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ProstCam: Interpretable Prostate Cancer Detection in Micro-Ultrasound under Weak Concept Supervision</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Purpose: Micro-ultrasound (muUS) is a high-resolution, accessible alternative to MRI for guiding prostate biopsies, but its interpretation requires specialized expertise and relies on subjective clinical risk scoring (PRI-MUS). Existing deep learning models for clinically significant prostate cancer (csPCa) detection offer limited interpretability. We propose ProstCam, an interpretable model that predicts csPCa through clinician-defined visual patterns and generates spatial risk maps without manual concept annotations or pathology-based spatial supervision.
+  Methods: ProstCam predicts 11 PRI-MUS visual patterns from each muUS frame, which feed into separate branches for risk scoring and cancer detection. These concepts are learned weakly from routine operator-assigned risk scores. To account for grading uncertainty between adjacent scores, biopsy tumor percentage is used to soften borderline targets. Spatial evidence maps are generated via signed Grad-CAM. ProstCam was evaluated on 2,161 biopsy cores (155 patients) across three medical centers using leave-one-center-out validation.
+  Results: Using images alone, ProstCam matched black-box models and outperformed the strongest interpretable baseline (72.0% vs. 62.9% AUROC, p < 0.001). Incorporating age and PSA yielded the best performance at both core and patient levels. Predicted concepts showed greater clinical agreement than the leading baseline (64.6% vs. 52.7% AUROC, p < 0.01). ProstCam distinguished cancer within identically scored intermediate-risk cores (68.7% AUROC), while target softening improved high-risk core AUROC by 4.5 percentage points.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+目的：微型超声（muUS）是一种高分辨率、易获取的MRI替代方案，用于引导前列腺活检，但其判读需要专业经验，并依赖主观临床风险评分（PRI-MUS）。现有的用于临床显著性前列腺癌（csPCa）检测的深度学习模型可解释性有限。我们提出ProstCam，一个可解释模型，通过临床医生定义的视觉模式预测csPCa，并生成空间风险图，无需人工概念标注或基于病理的空间监督。
+方法：ProstCam从每帧muUS图像预测11种PRI-MUS视觉模式，这些模式分别输入风险评分和癌症检测分支。这些概念通过常规操作者分配的风险评分进行弱监督学习。为解决相邻评分间的分级不确定性，使用活检肿瘤百分比对边界目标进行软化。空间证据图通过符号Grad-CAM生成。ProstCam在三个医疗中心的2，161个活检核心（155名患者）上使用留一中心交叉验证进行了评估。
+结果：仅使用图像时，ProstCam与黑盒模型相当，并优于最强的可解释基线（72.0% vs. 62.9% AUROC，p < 0.001）。结合年龄和PSA后，在核心水平和患者水平均取得最佳性能。预测概念比领先基线具有更高的临床一致性（64.6% vs. 52.7% AUROC，p < 0.01）。ProstCam能够区分评分相同的中危核心内的癌症（68.7% AUROC），目标软化使高危核心的AUROC提高了4.5个百分点。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: ProstCam is an interpretable deep learning model for clinically significant prostate cancer detection in micro-ultrasound. It weakly learns 11 PRI-MUS visual concepts from routine risk scores and generates spatial risk maps via signed Grad-CAM, matching black-box models while providing clinical interpretability.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: ProstCam 是一种用于微超声图像中临床显著性前列腺癌检测的可解释深度学习系统，利用常规风险评分弱监督学习 11 种 PRI-MUS 视觉模式，并通过 signed Grad-CAM 生成空间风险图，在达到黑盒模型性能的同时提供可解释性。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10694v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Obed Dzikunu, Mohamed Harmanani, Zhuoxin Guo, Mohammad Mahdi Abootorabi, Emese Elkind, Hannes Cash, Ferdinand Luger, Adam Kinnaird, Brian Wodlinger, Parvin Mousavi, Purang Abolmaesumi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.35000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">DeDP-KD: Decoupled Prompting for Robust Glioma Segmentation with Missing MRI Sequences</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Multimodal MRI guides adult diffuse glioma care, but examinations may omit sequences. Infiltrative growth and heterogeneous compartments make tumour extent difficult to define. Reliable segmentation of whole tumour, tumour core and enhancing tumour supports surgical planning, radiotherapy target delineation and longitudinal assessment. DeDP-KD is a training strategy for existing transformer-based segmenters, using one backbone across 15 acquisition states with shared and state-specific prompts and response distillation from a complete-input teacher. Across held-out cases from BraTS 2015, 2018 and 2020 training sets with sequence deletion, DeDP-KD achieved the highest mean Dice. On BraTS 2020, DeDP-KD with Swin UNETR achieved 79.10% mean Dice across 15 states and three regions. The complete DeDP-KD configuration increased UNETR mean Dice from 69.52% to 76.98%. DeDP-KD segmented all three regions without contrast-enhanced T1, motivating prospective evaluation of contrast-sparing surveillance. The strategy provides a framework for multimodal segmentation across diseases and imaging modalities with missing inputs. Our code is available at https://github.com/Kinetics-JOJO/DeDP-KD.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 多模态MRI指导成人弥漫性胶质瘤的诊疗，但检查中可能缺失某些序列。浸润性生长和异质性 compartments 使肿瘤范围难以界定。对全肿瘤、肿瘤核心和强化肿瘤的可靠分割有助于手术规划、放疗靶区勾画和纵向评估。DeDP-KD是一种针对现有基于Transformer的分割模型的训练策略，在15种采集状态下使用单一骨干网络，结合共享和状态特定的提示，并由完整输入教师模型进行响应蒸馏。在BraTS 2015、2018和2020训练集的留出病例中，在序列缺失情况下，DeDP-KD取得了最高的平均Dice系数。在BraTS 2020上，DeDP-KD结合Swin UNETR在15种状态和三个区域中达到了79.10%的平均Dice值。完整的DeDP-KD配置将UNETR的平均Dice从69.52%提升至76.98%。DeDP-KD在无对比增强T1的情况下分割了所有三个区域，这为对比剂节省型监测的前瞻性评估提供了动力。该策略为跨疾病和影像模态的缺失输入多模态分割提供了框架。我们的代码可在https://github.com/Kinetics-JOJO/DeDP-KD获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: DeDP-KD trains transformer-based MRI segmenters to handle missing sequences by using one backbone with shared/state-specific prompts and knowledge distillation from a complete-input teacher, improving glioma segmentation across BraTS datasets.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: DeDP-KD 是一种针对Transformer分割器的训练策略，通过共享/状态特定提示和来自完整输入教师模型的响应蒸馏，应对MRI序列缺失，提升胶质瘤分割性能。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.10508v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Hongzhao Chen, Hexiao Ding, Jing Lan, Yufeng Jiang, Yunlin Mao, Jing Wang, Peilin Wang, Zhichun Li, Nga Chun Ng, Gwing Kei Yip, Kate Inyoung Oh, Liang-Ting Lin, Jing Cai, Jung Sun Yoo</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.4, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ACUC-FM: Anchored Contextual UtilityCalibrated Flow Matching for Multi-Agent Interactive Trajectory Prediction</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Human-robot interaction and collective behavior understanding draw on multi-agent trajectory prediction in applications such as robot navigation among pedestrians and sports motion analysis. To capture uncertainty in motion prediction, flow matching offers a generative framework for modeling multiple plausible trajectories conditioned on interaction context. However, a key limitation remains: existing models mainly minimize the overall prediction error without explicitly assessing whether neighboring-agent context reduces or increases the task error, leaving beneficial and harmful contextual effects neither distinguished nor constrained. To address this limitation, we propose ACUC-FM, an anchored contextual utility calibration framework for context-conditioned flow matching in multi-agent trajectory prediction. Keeping the base condition fixed, ACUC-FM constructs paired factual and counterfactual predictions at matched flow states and times to characterize context-induced responses in the velocity field. An exponential moving average anchor compares its task-level prediction errors with and without context across multiple prediction horizons to estimate contextual utility and distinguish beneficial, neutral, and harmful effects. Based on these estimates, we formulate a utility calibration objective to preserve beneficial gains and suppress harmful responses while imposing no additional calibration constraints on neutral effects. Calibration is applied only during training, without requiring additional utility estimation or calibration steps at inference. Extensive experiments on three benchmarks demonstrate that ACUC-FM achieves competitive performance without additional calibration overhead at inference.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+
+人机交互与群体行为理解依赖于多智能体轨迹预测，其应用场景包括机器人在行人中导航以及体育动作分析。为捕捉运动预测中的不确定性，流匹配提供了一种生成式框架，可基于交互上下文对多条合理轨迹进行建模。然而，一个关键局限仍然存在：现有模型主要最小化整体预测误差，而未显式评估邻近智能体上下文是降低还是增加了任务误差，导致有益与有害的上下文影响既未被区分也未被约束。为解决这一局限，我们提出了ACUC-FM，一种用于多智能体轨迹预测中上下文条件流匹配的锚定上下文效用校准框架。在保持基础条件不变的前提下，ACUC-FM在匹配的流状态和时间点上构造成对的事实预测与反事实预测，以刻画上下文在速度场中引发的响应。指数移动平均锚点在多个预测时域上，比较有无上下文时的任务级预测误差，从而估计上下文效用，并区分有益、中性与有害影响。基于这些估计，我们构建了一个效用校准目标，以保留有益增益并抑制有害响应，同时不对中性影响施加额外校准约束。校准仅在训练期间应用，推理时无需额外的效用估计或校准步骤。在三个基准上的大量实验表明，ACUC-FM在推理时无需额外校准开销即可实现具有竞争力的性能。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: ACUC-FM is a flow-matching framework for multi-agent trajectory prediction that uses paired factual/counterfactual predictions to estimate whether interaction context helps or hurts prediction, then applies a training-only utility calibration objective to preserve beneficial context and suppress harmful context without inference overhead.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: ACUC-FM 是一种用于多智能体轨迹预测的流匹配框架，通过配对的事实/反事实预测估计交互上下文对预测是有益还是有害，并在训练阶段引入效用校准目标来保留有益上下文、抑制有害上下文，推理时无需额外开销。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(1/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(3/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.11458v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yanping Wu, Edmond S. L Ho, Dezong Zhao, David Flynn, Chongfeng Wei</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-09 14:32:31 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
