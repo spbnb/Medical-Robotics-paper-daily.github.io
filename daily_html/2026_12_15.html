@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 15, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 15, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">SurgForecast: Motion-Aware Adaptation of Video Priors for 3D Surgical Instrument Forecasting</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Surgical decision-making is a process in which surgeons make several judgments driven by their intended objectives for a specific patient during surgery. Such judgments involve predicting which action follows and where each instrument will move. Existing surgical anticipation methods primarily predict future action categories or instrument motion in the image plane, rather than explicit 3D point trajectories. In this work, we explore predicting future 3D instrument motion directly from monocular surgical videos using motion forecasting and dense point maps. Our key insight is that video generation models already provide strong geometric priors for learning how objects move during interactions but are not trained for surgical data. To this end, we introduce SurgForesightTrack, a collection of dense 3D point tracks and scene geometry curated from approximately 300 hours of laparoscopic and cataract surgery videos. We then present \method, a motion-aware adaptation of a pretrained 3D motion forecaster that leverages geometric and motion priors learned from general-domain videos. \method formulates forecasting relative to the last observed instrument position and introduces displacement-dependent supervision to address the tendency of conventional regression objectives to underestimate motion. On motion-rich windows, \method achieves the lowest reported 3D trajectory errors on MultiBypass140 and Cataract-1K. On two unseen datasets, HeiChole and CATARACTS, it reduces 2D average displacement error over LoRA-adapted MotionForesight by $3.1\%$ and $17.4\%$, respectively, without further adaptation. Our ablations show that motion-aware supervision improves motion recovery without increasing endpoint error. Our code and model will be made available at https://adwaykanhere.github.io/surgforecast/</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：手术决策是一个过程，外科医生在手术过程中根据其对特定患者的预期目标做出多项判断。这些判断涉及预测后续动作以及每个器械的移动位置。现有的手术预测方法主要预测未来动作类别或器械在图像平面内的运动，而非显式的三维点轨迹。在本工作中，我们探索利用运动预测和密集点图，直接从单目手术视频中预测未来三维器械运动。我们的关键洞察在于，视频生成模型已经为学习互动中物体如何运动提供了强大的几何先验，但尚未针对手术数据进行训练。为此，我们提出了SurgForesightTrack，一个从约300小时腹腔镜和白内障手术视频中整理出的密集三维点轨迹和场景几何数据集。随后，我们介绍了所提方法，一种对预训练三维运动预测器进行运动感知适配的方法，利用从通用领域视频中学到的几何与运动先验。该方法以最后观察到的器械位置为基准进行运动预测，并引入位移相关监督，以解决传统回归目标倾向于低估运动的问题。在运动丰富的时间窗口上，所提方法在MultiBypass140和Cataract-1K上取得了报告的最低三维轨迹误差。在两个未见过的数据集HeiChole和CATARACTS上，无需进一步适配，它相较于LoRA适配的MotionForesight分别将二维平均位移误差降低了3.1%和17.4%。我们的消融实验表明，运动感知监督能够在不增加端点误差的情况下改善运动恢复。我们的代码和模型将在https://adwaykanhere.github.io/surgforecast/ 提供。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: SurgForecast adapts a pretrained 3D motion forecasting model to predict dense 3D surgical instrument trajectories from monocular videos, introducing a large surgical point-track dataset and motion-aware supervision to reduce trajectory errors on multiple benchmarks.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: SurgForecast 将预训练的3D运动预测模型适配到单目手术视频，用于预测手术器械的稠密3D轨迹，并构建了大规模手术点轨迹数据集和运动感知监督，显著降低了多个基准上的轨迹误差。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.21190v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Adway Kanhere, S. Swaroop Vedula, Shameema Sikder, Vishal M. Patel</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">SHARK: Shape- and History-Aware Reduced-Order Kinematics with Residual Transport for a Spiral Continuum Robot</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Tendon-driven continuum robots offer flexible motion, but nonuniform bending and hysteresis complicate shape prediction and motion planning. We present SHARK, a shape- and history-aware reduced-order kinematic model for the planar, 24-joint SpiRob. The model combines one elastic bending pattern with six cable-neutral redistribution patterns that adjust bending along the body. Their seven amplitudes depend on cable motion and retained history, while residual transport preserves value continuity at same-side loading-unloading reversals. SHARK also supports inverse planning from the current robot state and memory. Segment-wise cross-validation used for model selection gives 6.64 mm tip RMSE and 5.36 mm body RMSE. Comparisons of saved model trajectories with video-extracted motion across twelve hardware records give 7.90--15.07 mm tip RMSE and 10.00--22.12 mm body RMSE. Online operation uses encoder feedback, with recorded video used afterward for motion evaluation.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+绳驱动连续体机器人具有灵活的运动能力，但非均匀弯曲和迟滞特性使形状预测与运动规划变得复杂。我们提出了SHARK，一种面向平面24关节SpiRob机器人的形状与历史感知降阶运动学模型。该模型将一个弹性弯曲模式与六个缆绳中性重分布模式相结合，用于调整沿机器人本体的弯曲分布。这七个模式的幅值取决于缆绳运动及保留的历史状态，同时残余传递机制在相同方向加载-卸载反转时保证了数值连续性。SHARK还支持基于当前机器人状态和记忆的逆运动学规划。通过分段交叉验证进行模型选择，得到的末端点均方根误差为6.64 mm，本体均方根误差为5.36 mm。将保存的模型轨迹与从十二组硬件记录中提取的视频运动进行对比，末端点均方根误差为7.90~15.07 mm，本体均方根误差为10.00~22.12 mm。在线运行采用编码器反馈，随后使用录制视频进行运动评估。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents SHARK, a shape- and history-aware reduced-order kinematic model for a planar 24-joint tendon-driven spiral continuum robot, using one elastic bending pattern plus six redistribution patterns with history-dependent amplitudes and residual transport to handle hysteresis. It achieves millimeter-level tip/body RMSE in cross-validation and video-based evaluation, and supports inverse planning from the current robot state.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出SHARK，一种用于平面24关节螺旋连续体机器人的降阶运动学模型，结合一种弹性弯曲模式与六种电缆中性重新分布模式，通过历史依赖幅度与残差输运处理迟滞；在交叉验证和视频评估中达到毫米级尖端/本体RMSE，并支持从当前机器人状态和记忆进行逆运动学规划。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.21715v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Saood Ahmad, Ke Wu, Fares Abu-Dakka, Abdalla Swikir</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Computationally Efficient Predictive Control for Tendon-Driven Steerable Needles</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Accurate steering of tendon-driven needles requires controllers that accommodate coupled kinematics and input constraints at low computational cost. This paper develops an analytically condensed predictive controller for the OncoReach steerable stylet. A frozen input-matrix predictor, combined with a restriction to one free input vector, yields a four-variable optimization with horizon-independent coefficient assembly and storage. A dynamic line-of-sight reference encourages heading alignment throughout the approach, while input smoothing discourages abrupt steering changes. A soft second-order cone constraint promotes nominal tracking-error contraction, and the analysis establishes relaxed feasibility and a conditional error bound accounting for slack and prediction mismatch. Simulations using the continuous-time bilinear plant demonstrate successful fixed-target positioning with smaller terminal errors and substantially lower reconstructed tendon demands than the evaluated bilinear MPC configuration. The proposed controller distributes steering over the approach, reducing reliance on terminal corrections. Total simulation runtime remains approximately constant across the tested horizons. These results support computationally efficient nominal positioning with reduced reconstructed actuation demands for the evaluated settings.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：  
+肌腱驱动针的精确转向需要控制器在低计算成本下兼顾耦合运动学和输入约束。本文为OncoReach可操纵针芯开发了一种解析凝聚预测控制器。采用冻结输入矩阵预测器，并限制为一个自由输入向量，从而得到四变量优化问题，其系数组装和存储与预测时域无关。动态视线参考在整个接近过程中促进航向对齐，而输入平滑则抑制突然的转向变化。软二阶锥约束促进标称跟踪误差的收缩，分析建立了松弛可行性和考虑松弛及预测失配的条件误差界。使用连续时间双线性被控对象的仿真表明，与所评估的双线性MPC配置相比，所提方法能够成功实现固定目标定位，且终端误差更小，重建肌腱需求显著降低。所提出的控制器在接近过程中分散转向动作，减少了对终端修正的依赖。在测试的预测时域内，总仿真运行时间大致保持不变。这些结果支持在评估设置下以较低的重建驱动需求实现高效计算的名义定位。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper presents an efficient predictive controller for tendon-driven steerable needles that uses a frozen input-matrix predictor and a reduced optimization to achieve low-latency control; simulations show improved positioning accuracy and lower actuation demands compared with a bilinear MPC baseline.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文提出了一种用于腱驱动可转向针的高效预测控制器，通过冻结输入矩阵预测和低维优化实现低延迟控制；仿真表明，与双线性MPC基线相比，其定位精度更高、驱动需求更低。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.21207v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Mohammad Afrazi, Behnam Moradkhani, Pejman Kheradmand, Yash Chitalia, Joanna D. Bertram</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">RxMAS: An Evidence-Driven Multi-Agent System for Traceable Medication Recommendation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Medication recommendation is an important task in clinical decision support, aiming to identify a safe medication set for the target visit. Existing methods have improved predictive performance and medical reasoning. However, most methods still provide limited traceable evidence for specific medication choices and make little distinction among different medication needs. To address these limitations, we propose RxMAS, an evidence-driven multi-agent system for traceable medication recommendation. RxMAS treats the complete medication set as the decision unit in a hierarchical candidate space that distinguishes the continuation of current medications from the selection of additional medications. A dual-source evidence mechanism integrates empirical prescribing evidence with medical knowledge evidence. The resulting evidence is used to assess candidate medication combinations in terms of therapeutic goal coverage, support from prescribing priors, and patient-specific safety risks. The system links medication inclusion or exclusion decisions to supporting evidence, establishing a traceable evidence trail for an auditable recommendation report. Experiments on MIMIC-III and MIMIC-IV show that RxMAS improves medication recommendation performance and effectively controls drug-drug interaction risk.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：药物推荐是临床决策支持中的一项重要任务，旨在为目标就诊确定安全的药物组合。现有方法在预测性能和医学推理方面已有改进，但多数方法仍难以为具体用药选择提供可追溯的证据，且对不同用药需求区分甚少。为解决上述局限，我们提出RxMAS——一种面向可追溯药物推荐的证据驱动多智能体系统。RxMAS将完整药物组合作为决策单元，置于区分当前用药延续与额外用药选择的层次化候选空间中。双源证据机制整合了经验性处方证据与医学知识证据，所生成的证据用于评估候选药物组合在治疗目标覆盖度、处方先验支持度以及患者特定安全风险方面的表现。该系统将药物纳入或排除的决策与支持证据相关联，为可审计的推荐报告建立可追溯的证据链。在MIMIC-III和MIMIC-IV上的实验表明，RxMAS提升了药物推荐性能，并有效控制了药物相互作用风险。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: RxMAS is a multi-agent medication recommendation system that models the complete medication set in a hierarchical candidate space, uses dual-source evidence (empirical prescribing plus medical knowledge) to assess candidate combinations, and generates traceable, auditable recommendation reports. Experiments on MIMIC-III and MIMIC-IV show improved recommendation performance and drug-drug interaction control.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: RxMAS 是一个证据驱动的多智能体用药推荐系统，将完整用药集合作为决策单元，在层级候选空间中区分继续用药与新增用药，并融合经验处方与医学知识证据来评估候选方案，生成可追溯、可审计的推荐报告；在 MIMIC-III 和 MIMIC-IV 上提升了推荐性能并控制了药物相互作用风险。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.22478v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yue He, Huangwei Chen, Zuyi Long, Tianyu Lin, Yumeng Guo, Feiwei Qin, Zhu Zhu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Early in a trial, few control patients are available, yet the treatment effect still has to be estimated. In this paper, we study when virtual control patients from a patient model give a reliable treatment effect. We judge them by the hazard ratio of the trial rather than by patient-level accuracy. We propose a patient world model that simulates monthly laboratory values, progression and death. We combine it with a hybrid design in which a few real controls correct the risk level of the model. We test both on public oncology trials from Project Data Sphere. The data cover 72 trials (43,793 patients), each hidden from training, and ten randomized trials among them provide the real hazard ratios. We further perform zero-shot testing on R0, a 4B-parameter clinical language model pretrained on IQVIA patient health records that contain no clinical-trial data. As a fully virtual control, the world model gives the most accurate hazard ratios for progression-free survival (median bias 0.098 against 0.327 for gradient boosting). With 10% of the real controls, its 95% intervals are 26% narrower than with these controls alone, the bias is lower, and coverage is 100%. Without fine-tuning, R0 ranks patients by overall survival as well as the models trained on the trials, and its intervals in the hybrid design are 11% narrower. A patient model can thus sharpen the estimate of a treatment effect when only a few randomized controls are available.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 早期试验中，可用的对照组患者很少，但仍需估计治疗效果。本文研究了来自患者模型的虚拟对照组患者何时能提供可靠的治疗效果。我们通过试验的风险比而非患者层面的准确性来评判它们。我们提出了一种患者世界模型，模拟每月的实验室检查值、疾病进展和死亡。我们将其与混合设计相结合，其中少量真实对照组患者用于校正模型的风险水平。我们在Project Data Sphere的公开肿瘤学试验上对两者进行了测试。数据涵盖72项试验（43,793名患者），每项试验均对训练隐藏，其中10项随机试验提供了真实风险比。我们进一步对R0进行了零样本测试，R0是一个40亿参数的临床语言模型，在IQVIA患者健康记录上预训练，不包含临床试验数据。作为完全虚拟对照，该世界模型为无进展生存期提供了最准确的风险比（中位偏倚0.098，而梯度提升为0.327）。当使用10%的真实对照组患者时，其95%置信区间比仅使用这些对照组患者时窄26%，偏倚更低，覆盖率100%。在无需微调的情况下，R0在总生存期患者排序上的表现与基于试验训练的模型相当，其在混合设计中的区间窄11%。因此，当只有少数随机对照组患者可用时，患者模型可以更精确地估计治疗效果。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper studies when patient models can generate virtual control arms for early oncology trials, proposing a patient world model combined with a hybrid design using a few real controls and a 4B clinical language model. On 72 Project Data Sphere trials, the approach improves hazard-ratio estimation precision and coverage compared to using real controls alone.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文研究了患者模型何时能为早期肿瘤试验生成虚拟对照组，提出了一种患者世界模型，并结合少量真实对照和4B临床语言模型的混合设计。在72项Project Data Sphere试验中，该方法相比仅使用真实对照能提高风险比估计的精度和覆盖率。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.22219v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yunlong Wang, David Ka-Wai Yung, Jay Nanavati, Xinyan Li, Raja Shankar, Arpit Rajauria, Habib Latifizadeh, Qiuling Yang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Diffusion MRI (dMRI) is essential for characterizing white-matter connectivity and brain tissue microstructure, supporting a wide range of neuroscientific and clinical investigations. However, dMRI analysis involves complex computational workflows spanning data preprocessing, tissue modeling, connectivity analysis, and result interpretation, whose execution requires substantial domain expertise and coordination across heterogeneous software tools. Here, we introduce dMRI-Agent, a large language model (LLM)-driven intelligent agent system that automates dMRI processing and analysis through natural-language instructions. dMRI-Agent incorporates an expert-guided protocol design that integrates domain-specific knowledge and established analysis practices to guide and constrain agent decision-making. Further, dMRI-Agent adopts an adaptive Planner--Executor architecture that separates global workflow planning from stage-level execution, mitigating contextual burden and improving computational efficiency. Integrated into 3D Slicer, dMRI-Agent provides an accessible interface for user interaction, data management, and result visualization, leveraging an established neuroimaging platform and its broader user and developer ecosystem. Evaluations across heterogeneous datasets and benchmark dMRI workflows demonstrate that dMRI-Agent reproduces manually generated reference outputs while incurring substantially lower computational costs than representative general-purpose agents. Together, these findings establish the potential of intelligent agents to enable reliable, efficient, and extensible automation of complex dMRI analysis, lowering the barrier to conducting reproducible neuroimaging research. Code and usage instructions are available at https://github.com/NeuroDMRI/dMRI-Agent.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 扩散磁共振成像（dMRI）对于表征白质连接性和脑组织微观结构至关重要，支持广泛的神经科学和临床研究。然而，dMRI分析涉及复杂计算工作流，涵盖数据预处理、组织建模、连接性分析和结果解释，其执行需要大量领域专业知识以及跨异构软件工具的协调。在此，我们介绍dMRI-Agent，一种由大语言模型（LLM）驱动的智能代理系统，通过自然语言指令实现dMRI处理和分析的自动化。dMRI-Agent采用专家引导的协议设计，整合领域知识和既定分析实践，以指导和约束代理的决策过程。此外，dMRI-Agent采用自适应规划器–执行器架构，将全局工作流规划与阶段级执行分离，减轻上下文负担并提高计算效率。dMRI-Agent集成到3D Slicer中，为用户交互、数据管理和结果可视化提供便捷界面，充分利用成熟的神经影像平台及其广泛的用户和开发者生态系统。跨异构数据集和基准dMRI工作流的评估表明，dMRI-Agent能够复现手动生成的参考输出，同时比代表性通用代理的计算成本大幅降低。这些发现共同确立了智能代理在实现复杂dMRI分析中可靠、高效且可扩展自动化方面的潜力，降低了开展可重复神经影像研究的门槛。代码和使用说明可在 https://github.com/NeuroDMRI/dMRI-Agent 获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper introduces dMRI-Agent, an LLM-driven intelligent agent that automates diffusion MRI analysis workflows through natural-language instructions, using expert-guided protocols and an adaptive Planner–Executor architecture, integrated with 3D Slicer and evaluated to reproduce manual outputs at lower computational cost than general-purpose agents.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文介绍了dMRI-Agent，一个由大语言模型驱动的智能代理系统，可通过自然语言指令自动完成弥散MRI分析工作流，结合专家引导协议和自适应规划器-执行器架构，并集成到3D Slicer中；实验表明其能以较低计算成本复现人工参考结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.22002v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Wei Zhang, Chengjin Li, Guanlin Huang, Yui Lo, Ye Wu, Li Yin, Yuqian Chen, Fan Zhang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ECHO-AI: An RTMS-Powered Multimodal In-Meeting Assistant with RAG and Vision-Language Grounding for Clinical Tele-Education</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Project ECHO (Extension for Community Healthcare Outcomes) connects specialists with community clinicians through case-based tele-education. During a live session on medications for opioid use disorder (MOUD), for example, participants may need to clarify a shared slide, recall a facilitator's earlier explanation, or consult relevant medical literature. Existing meeting assistants provide access to meeting content but lack integrated biomedical retrieval. We present ECHO-AI, a multimodal in-meeting assistant designed for clinical teleeducation within Project ECHO. ECHO-AI integrates real-time screen and speech capture with retrieval from PubMed and prior ECHO sessions, supporting both text and voice questions. Its evidence routing mechanism selects relevant sources, abstains from answering visual questions when screen content is unavailable, and checks PubMed identifiers against retrieved references. A separate web interface supports literature questions outside meetings. We evaluate ECHO-AI through objective metrics, LLM-as-a-judge, and human feedback. The results demonstrate the benefits of source-aware routing and suggest that ECHO-AI is a usable and educationally valuable in-meeting aid.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：  
+ECHO项目（Extension for Community Healthcare Outcomes）通过基于案例的远程教育，将专科医生与社区临床医生连接起来。例如，在关于阿片类药物使用障碍药物（MOUD）的实时课程中，参与者可能需要澄清一张共享幻灯片、回顾主持人之前的解释，或查阅相关医学文献。现有的会议助手可以访问会议内容，但缺乏整合的生物医学检索功能。我们提出了ECHO-AI，一个为ECHO项目临床远程教育设计的多模态会议内助手。ECHO-AI将实时屏幕与语音采集、PubMed检索以及既往ECHO课程内容相整合，支持文本和语音提问。其证据路由机制能够选择相关来源，在屏幕内容不可用时拒绝回答视觉问题，并将PubMed标识符与检索到的参考文献进行核对。此外，独立的网页界面支持会议之外的文献问题。我们通过客观指标、LLM评审和人工反馈对ECHO-AI进行了评估。结果表明，来源感知路由具有优势，并提示ECHO-AI是一种可用且具有教育价值的会议内辅助工具。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: ECHO-AI is a multimodal in-meeting assistant for Project ECHO tele-education that combines screen/speech capture, PubMed/session retrieval, and vision-language grounding to answer text/voice questions with source-aware routing and abstention when visual context is unavailable.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: ECHO-AI 是为 Project ECHO 远程临床教育设计的会议内多模态助手，融合屏幕/语音捕获、PubMed 与历史会议检索、视觉-语言接地，并通过来源感知路由和无法获取画面时拒答来支持文本/语音提问。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.21374v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Qianyi Li, Binglin Zhou, Ranjit Paintal, Laura Felix, Ashmita Grewa, Rui Zhang</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-16 13:41:17 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
