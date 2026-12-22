@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 21, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 21, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">A Unified Dissipative Observer Framework for Dynamic State Estimation of Soft Continuum Robots</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Soft continuum robots have infinite-dimensional states, but sensing is discrete, heterogeneous, and spatially sparse. Existing dynamic estimators often restrict measurement types and locations. We present a dissipative observer framework derived directly from full Cosserat rod dynamics. A common energy-dissipation construction accepts any available combination of pose, linear and angular velocity, strain, strain rate, force, and moment measurements at boundaries, interior points, or over distributed intervals without observer redesign. This flexibility enables systematic gain-tuning and measurement-placement studies. Wrench corrections support derivative (D) and proportional--derivative (PD) modes. We simplify PD tuning through gain scaling based on a spring--mass analogy. Numerical sweeps show that convergence time first decreases then increases with D gain across all tested correction families and locations, yielding well-defined optima. This convexity also holds for PD modes at fixed P gain. Optimal scaled D gain varies approximately linearly with P gain. Fitting this empirical relation reduces two-dimensional PD tuning to P-gain selection. Spatial sweeps of D modes show that velocity measurements favor the tip, while wrench and strain rate measurements favor the base. Toward opposite ends, external corrections require rapidly increasing gains to maintain convergence speed, risking numerical instability. Internal corrections lose convergence speed with little benefit from gain adjustment. Experiments evaluate 29 correction combinations on a tendon-driven robot under approximate calibration. Proportional correction improves accuracy under model uncertainty. Well-placed pose measurements provide the main accuracy benefit, complemented by strain sensing. All 29 combinations run 2.56--4.53 times faster than real time on average.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 软体连续体机器人具有无限维状态，但其感知是离散、异构且空间稀疏的。现有动态估计器往往限制测量类型和位置。我们提出了一种直接源自完整Cosserat杆动力学的耗散观测器框架。一种通用的能量耗散构造可接受在边界、内部点或分布区间上的任意可用位姿、线速度和角速度、应变、应变率、力与力矩测量组合，而无需重新设计观测器。这种灵活性使得系统化的增益整定和测量位置研究成为可能。力旋量校正支持微分（D）和比例-微分（PD）模式。我们通过基于弹簧-质量类比的增益缩放简化了PD整定。数值扫描表明，在所有测试的校正族和位置下，收敛时间随D增益先减小后增大，从而产生明确的优值。该凸性在固定P增益下的PD模式中同样成立。最优缩放D增益随P增益近似线性变化。拟合这一经验关系可将二维PD整定简化为P增益选择。D模式的空间扫描表明，速度测量偏向末端，而力旋量和应变率测量偏向基座。朝向相反端部时，外部校正需要快速增大增益以维持收敛速度，从而面临数值失稳风险。内部校正会损失收敛速度，且增益调整收益甚微。实验在近似标定下的腱驱动机器人上评估了29种校正组合。比例校正改善了模型不确定性下的精度。放置恰当的位姿测量提供了主要的精度收益，应变为其补充。全部29种组合的平均运行速度是实时的2.56–4.53倍。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents a unified dissipative observer framework based on full Cosserat rod dynamics for soft continuum robot state estimation, accepting arbitrary combinations of pose, velocity, strain, force, and moment measurements without redesign, and demonstrates systematic gain tuning, measurement placement studies, and real-time experiments on a tendon-driven robot.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出一种基于完整Cosserat杆动力学的统一耗散观测器框架，用于软连续体机器人动态状态估计，可无需重新设计地融合位姿、速度、应变、力/力矩等任意测量组合，并通过数值扫描和腱驱动机器人实验验证了增益调节与测量位置选择。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.32856v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Tongjia Zheng, Jessica Burgner-Kahrs</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Input-Output Koopman Modeling and Predictive Control of a Pneumatic Artificial Muscle</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Pneumatic artificial muscles (PAMs) offer high power-to-weight ratios and intrinsic compliance, but their nonlinear and hysteretic dynamics complicate accurate displacement control. This paper develops a data-driven predictive control approach using only valve-command and displacement measurements, without requiring an explicit physical model or additional sensing. We learn linear and bilinear Koopman models with neural-network observables from input-output histories and use them for Koopman-based predictive control (KPC). Experiments on a PAM test bench show that the bilinear model achieves lower prediction errors than the linear model. Compared with a proportional-integral (PI) controller, linear KPC reduces the root-mean-square tracking error by 51%, while bilinear KPC achieves a reduction of 68%. Both KPC schemes produce smoother control inputs, reducing input total variation by approximately 40%.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 气动人工肌肉（PAMs）具有高功率重量比和内在柔顺性，但其非线性和迟滞动态特性使得精确位移控制变得复杂。本文开发了一种仅使用阀指令和位移测量的数据驱动预测控制方法，无需显式物理模型或额外传感。我们利用神经网络可观测量从输入输出历史中学习线性和双线性库普曼模型，并将其用于基于库普曼的预测控制（KPC）。在PAM测试台上的实验表明，双线性模型的预测误差低于线性模型。与比例积分（PI）控制器相比，线性KPC将均方根跟踪误差降低了51%，而双线性KPC则降低了68%。两种KPC方案均产生更平滑的控制输入，使输入总变差减少约40%。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper proposes a data-driven Koopman predictive control approach for pneumatic artificial muscles using only valve-command and displacement measurements. Learned bilinear Koopman models with neural-network observables achieve 68% lower RMSE tracking error than a PI controller.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文提出一种仅利用阀指令和位移测量的数据驱动Koopman预测控制方法，用于气动人工肌肉。采用神经网络可观测量的双线性Koopman模型相比PI控制器，跟踪误差RMSE降低68%。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.33201v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Johannes Heeg, Tomislav Bazina, Ervin Kamenar</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">EndoNav-RSI: Decision-Level Attribution of Autonomy in Self-Improving Robotic Endoscopy</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> A robotic endoscope can return control to the operator when learned scores meet the stopping criteria or when a timer expires. Both handovers can earn the same task score. We present EndoNav-RSI, a framework for human-supervised recursive self-improvement (RSI) in robotic endoscopy. The Decision Attribution Harness (DAH) aligns images, commands, policy scores, and execution events with operator assessments. We scored 252 physical phantom trials and analyzed individual decisions in 63 synchronized recordings from three deployment batches. At impassable narrowings in the final feedback-revised batch, the operator judged six handovers appropriate. In those six trials, the learned disengagement score triggered all 60 disengagements, and the 75-s timeout triggered all six handovers. The only handover triggered by learned scores in that batch occurred in a trial with operator-reported passage. We classified the appropriateness of that handover as indeterminate. In fixed-weight replay, all eight handover candidates from the preceding batch remained eligible under the revised rule. In separate, non-randomized final batches, the feedback-revised controller succeeded in 19 of 21 trials and the success-only imitation learning controller in 8 of 21. Task success alone cannot establish whether the policy learned when to yield control.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+当学习评分达到停止标准或计时器到期时，机器人内窥镜可以将控制权交还给操作者。两种移交方式可能获得相同的任务评分。我们提出了EndoNav-RSI，一个用于机器人内窥镜检查中人工监督的递归自我改进（RSI）框架。决策归因工具（DAH）将图像、指令、策略评分和执行事件与操作者评估对齐。我们对252次物理体模试验进行了评分，并分析了来自三个部署批次的63个同步记录中的个体决策。在最终反馈修订批次中，对于无法通过的狭窄处，操作者判定六次移交是适当的。在这六次试验中，学习得到的脱离评分触发了全部60次脱离，而75秒超时触发了全部六次移交。在该批次中，唯一由学习评分触发的移交发生在操作者报告可通过的试验中。我们将该次移交的适当性归类为不确定。在固定权重回放中，来自前一批次的所有八个移交候选者在修订规则下仍然符合条件。在单独的非随机最终批次中，反馈修订控制器的21次试验中成功了19次，而仅成功模仿学习控制器的21次试验中成功了8次。仅凭任务成功无法确定策略是否学会了何时让出控制权。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: EndoNav-RSI is a framework for human-supervised recursive self-improvement in robotic endoscopy, using a Decision Attribution Harness to align policy scores, commands, and execution events with operator assessments. Phantom trials show that task success alone cannot determine whether the policy learned when to yield control.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: EndoNav-RSI 是一种用于机器人内窥镜中人类监督递归自改进的框架，通过决策归因装置将策略分数、指令、执行事件与操作员评估对齐。体模试验表明，仅凭任务成功率无法判断策略是否学会了何时移交控制权。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.33033v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Chi Kit Ng, Tianchun Wu, Siu Hing Lui, Hanlin Zhao, Jiachen Sun, Xiang Ji, Hongliang Ren</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Knowing the Patient Before Treating: ICU Foundation Models Built on Medical History</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Clinical care begins with history taking, yet existing ICU foundation models treat bedside prediction as anonymous signal processing and show how unstable a patient is rather than who is in the bed. We introduce the UCI Health ICU Foundation Model (UCI ICU FM), a complete end-to-end ICU foundation model trained on unbroken emergency-to-ICU records from 18,886 adults. Built on the UCI Health Critical Care dataset, UCI ICU FM structures pre-admission history from clinical text and coded data without treating missingness as negation and models continuous physiology and treatments to establish proactive prescribing, selective restraint, and early foresight. When bedside monitors stay silent, proactive prescribing catches needed treatments ahead of ordering even without the defining diagnosis, infers hospital care directly from chronic illness without home drug lists or priors, cuts ICU false alarms, and flags post-medication complications. Rather than imposing blanket bans, selective restraint suppresses high-risk contraindications, holds back hazardous first-line drugs during substitute therapy while preserving appropriate prescribing where clinicians routinely co-prescribe, and separates chronic baselines from acute crises at abnormal labs. Before vital signs fail, early foresight flags early vasopressor need, cardiac arrest, and death at arrival even from incomplete history or pre-arrival EHR records. Over the first 24 hours from arrival, patient history also prevents persistent drug misses and contraindicated prompts that neither continuous monitoring nor incomplete-history retraining can fix. Built on this single-center cohort, UCI ICU FM shows strong generalization and works well across 208 external hospitals even without fine-tuning. Without knowing who the patient is, no ICU foundation model can deliver safe critical care.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 临床诊疗始于病史采集，然而现有的ICU基础模型将床旁预测视为匿名信号处理，它们展示的是患者的病情有多不稳定，而不是躺在床上的患者是谁。我们引入了UCI Health ICU基础模型（UCI ICU FM），这是一个完整的端到端ICU基础模型，基于18,886名成人的无缝急救到ICU记录训练而成。UCI ICU FM构建于UCI Health重症监护数据集之上，从临床文本和编码数据中构建入院前病史，而不将缺失视为否定，并对连续生理指标和治疗过程进行建模，以实现前瞻性用药、选择性约束和早期预警。当床旁监护仪保持静默时，前瞻性用药即使在没有明确诊断的情况下也能在医嘱下达之前捕捉到所需治疗，无需家庭用药清单或先验知识即可直接从慢性病中推断医院治疗，减少ICU误报，并标记用药后并发症。选择性约束并非一刀切地禁止，而是抑制高风险禁忌症，在替代治疗期间阻止危险的一线药物，同时保留临床医生常规联合用药时的合理处方，并在异常实验室结果中区分慢性基线与急性危象。在生命体征恶化之前，早期预警即使在病史不完整或仅有到达前EHR记录的情况下，也能在患者到达时提前标记血管升压药需求、心脏骤停和死亡风险。在到达后的最初24小时内，患者病史还能防止持续的药物漏用和禁忌提示，而这些是连续监测或基于不完整病史的再训练都无法解决的。基于这一单中心队列，UCI ICU FM表现出强大的泛化能力，即使不进行微调，也能在208家外部医院中表现良好。不了解患者是谁，任何ICU基础模型都无法提供安全的重症监护。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper presents UCI ICU FM, an ICU foundation model trained on continuous emergency-to-ICU records that leverages pre-admission medical history to improve proactive prescribing, reduce false alarms, and predict early deterioration across 208 external hospitals.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文提出了UCI ICU FM，一个基于急诊到ICU连续病历训练的ICU基础模型，利用入院前病史来改进主动用药、减少误报，并在208家外部医院中展示出良好的泛化能力。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(2/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(4/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.32494v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Guangyi Zhang, Jana Lipkova, Theodore Pak, Amir Rahmani</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Overjet-1: A Multi-modal Generalist Vision-Language Model for Grounded Dental Image Understanding</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> A complete dental examination is an inherently multi-modal, multi-view diagnostic task. With the advent of vision-language models (VLMs), significant progress has been made in dental image analysis. However, current VLMs and task-specific models process single images in isolation, missing cross-modal context. We present Overjet-1, a generalist dental VLM built on Gemma 4 26B-A4B that natively processes multi-image, multi-modal inputs. Overjet-1 is post-trained on 1,631,594 supervised records spanning 122 dental tasks. These records are organized through the Dental Graph, a case-level representation that unifies tooth segmentations, finding regions, clinical measurements, and 3D geometry across all available multi-modal sources. The graph supplies the spatial coordinates for each training target, links observations of the same tooth across views, and constructs chain-of-thought (CoT) reasoning paths through graph traversal. We introduce Dental Consistency Reinforcement Learning (DC-RL), a novel framework extending Group Relative Policy Optimization (GRPO). DC-RL computes verifiable, deterministic reward signals directly from grounded facts in the Dental Graph, simultaneously optimizing diagnostic correctness and spatial localization without relying on extensive manual annotation or CoT distillation. Evaluated on MMOral-OPG-Bench, Overjet-1 achieves a new state of the art of 71.5%, compared to the best baseline of 61.3%. We also introduce Overjet Dental Bench, a more comprehensive benchmark covering 9 task families across single-image, multi-image, and multi-modal setups. Overjet-1 achieves a composite score of 73.5% on Overjet Dental Bench, outperforming top proprietary and open-source baselines (37.2%) significantly on real-world tasks. To our knowledge, Overjet-1 is the first model natively trained and evaluated on both multi-image and multi-modal dental tasks with grounded supervision.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 完整的口腔检查本质上是一项多模态、多视图的诊断任务。随着视觉语言模型（VLM）的出现，牙科图像分析取得了显著进展。然而，当前的VLM和任务专用模型仅孤立地处理单张图像，缺失了跨模态上下文。我们提出了Overjet-1，一种基于Gemma 4 26B-A4B构建的全科牙科VLM，原生支持多图像、多模态输入。Overjet-1在覆盖122项牙科任务的1,631,594条监督记录上进行了后训练。这些记录通过Dental Graph进行组织，这是一种病例级表示，统一了所有可用多模态来源中的牙齿分割、病变区域、临床测量和3D几何信息。该图为每个训练目标提供空间坐标，跨视图关联同一颗牙齿的观察结果，并通过图遍历构建思维链（CoT）推理路径。我们引入了Dental一致性强化学习（DC-RL），这是一种扩展了组相对策略优化（GRPO）的新框架。DC-RL直接从Dental Graph中的事实依据计算可验证的、确定性的奖励信号，在不依赖大量人工标注或CoT蒸馏的情况下，同时优化诊断正确性和空间定位。在MMOral-OPG-Bench上评估，Overjet-1达到了新的最先进水平71.5%，而最佳基线为61.3%。我们还推出了Overjet Dental Bench，这是一个更全面的基准，涵盖单图像、多图像和多模态设置下的9个任务族。Overjet-1在Overjet Dental Bench上取得了73.5%的综合得分，在真实世界任务上显著优于顶尖专有和开源基线（37.2%）。据我们所知，Overjet-1是首个在具有基础事实监督的多图像和多模态牙科任务上进行原生训练和评估的模型。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Overjet-1 is a multi-modal dental vision-language model built on Gemma 4, trained on 1.63M records across 122 dental tasks using a Dental Graph representation and Dental Consistency Reinforcement Learning (DC-RL), achieving state-of-the-art results on dental benchmarks with grounded multi-image/multi-modal understanding.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: Overjet-1 是一个基于 Gemma 4 的多模态牙科视觉语言模型，利用 Dental Graph 表示和 Dental Consistency Reinforcement Learning (DC-RL) 在 163 万条记录、122 个牙科任务上训练，支持多图像/多模态接地诊断，并在多个基准上取得当前最优结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(2/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(4/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.33403v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Chenjun Li, Sri Kalyan Yarlagadda, Xinyu Yuan, Sagar Bhonde, Parisa Badihi Najafabadi, Kevin Wang, Mahmoud Sayed Badry, Asmaa Mady, Alireza Sojoudi, Seyed Sadegh Mohseni Salehi, Natalia Chalmers, Wardah Inam, Johannes C. Paetzold, Jo Schlemper</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-22 08:39:07 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
