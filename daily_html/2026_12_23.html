@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 23, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 23, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Agentic Robotic Ultrasound with an LLM Coding Agent</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Autonomous robotic ultrasound has relied on organ-specific imitation-learning policies or predesigned scan procedures, so data collection and training, or procedure design, must be repeated whenever the target organ or examination purpose changes. This paper proposes agentic robotic ultrasound, in which a large language model (LLM) coding agent writes the control code itself, instead of calling prepared tools, and scans autonomously from natural-language instructions. A general-purpose coding agent without task-specific training or fine-tuning was given only shell access, together with a device description, safety rules, and task instructions in natural language. The agent mapped the anatomical terms in the instructions to positions and directions on the scan target, wrote perception, calibration, and force-control code to bring the probe into contact, and interpreted the ultrasound images to decide the next probe motion. Three tasks were evaluated on an upper-abdominal phantom: a caudal scan from the epigastrium, acquisition of the short- and long-axis views of the kidney, and the search for and revisit of a liver lesion. In 15 runs with the phantom repositioned before each run, the agent completed the tasks without user guidance and met the success criteria in 12 (80%). Because the agent states the reason for each scanning motion in natural language, a human can review and correct it verbally, and the resulting procedures and code are accumulated, after human approval, in a skill plugin for reuse in later tasks. This study shows that LLM-based robot control can extend beyond object manipulation to medical robotic tasks requiring both anatomical knowledge and contact control.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 自主机器人超声一直依赖针对特定器官的模仿学习策略或预设计的扫描流程，因此每当目标器官或检查目的改变时，都必须重复进行数据收集与训练，或重新设计流程。本文提出了智能体机器人超声，其中大语言模型（LLM）编码智能体自行编写控制代码，而非调用准备好的工具，并能根据自然语言指令自主扫描。一个未经任务特定训练或微调的通用编码智能体仅被赋予壳体访问权限，以及设备描述、安全规则和自然语言形式的任务指令。该智能体将指令中的解剖学术语映射到扫描目标上的位置和方向，编写感知、标定和力控制代码以使探头接触目标，并解读超声图像以决定下一步探头运动。在上腹部体模上评估了三个任务：从上腹部向尾侧的扫描、肾脏短轴和长轴切面的采集，以及肝脏病灶的搜索与重访。在每次运行前重新放置体模的15次运行中，该智能体无需用户指导即完成任务，其中12次（80%）达到成功标准。由于智能体会以自然语言陈述每次扫描运动的原因，人类可以对其进行审查并通过口头纠正，所产生的流程和代码在经人类批准后会积累到技能插件中，供后续任务复用。本研究表明，基于LLM的机器人控制可以超越物体操作，扩展到同时需要解剖知识和接触控制的医疗机器人任务。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Proposes an LLM coding agent that writes control code for autonomous robotic ultrasound from natural language, eliminating the need for organ-specific training or predefined scan procedures; tested on an upper-abdominal phantom with 80% success.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出一种由大语言模型编码智能体自主编写控制代码的机器人超声方法，无需针对特定器官的训练或预设扫描流程；在上腹部体模上测试，成功率达80%。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.37225v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Joonho Seo, Seongbo Shim, Deokgi Jeong</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Bio-Inspired Rigid 3D/2D Registration of Cerebral Angiograms: Shape-Context-Guided Gaussian Kernel Matching with Swarm-Intelligence Initialization</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Robot-assisted endovascular intervention needs navigation paths planned in 3D, because overlapping vessels make 2D path planning ambiguous; such paths reach the live images only through 3D/2D registration. Centerline-based registration often converges to neighboring vessels, especially with a single view. Inspired by biological vision, shape-context-guided Gaussian kernel registration (SC-GK) is proposed. Shape-context descriptors on a log-polar grid that resembles the primate retino-cortical mapping select and weight correspondences in an annealed coarse stage, and a pure Gaussian kernel refines the pose; a symmetric variant (SC-GK-sym) adds a target-to-model term, and particle swarm optimization (PSO) or the grey wolf optimizer (GWO) provides optional global initialization. On the public 3D-2D-GS-CA benchmark (10 patients, 4000 displacements per view), SC-GK raised single-view success over Gaussian kernel registration from 42.3% to 87.5% (anteroposterior) and from 14.0% to 64.3% (lateral). SC-GK-sym matched the published MGP method in success rate (94.9%/71.8% vs. 92.2%/73.2%) with half its error (0.24/0.28 vs. 0.55/0.61 mm), and SC-GK was more robust to incomplete models, scale errors and clutter. With doubled initial displacements, swarm initialization extended the biplane capture range from 33 to 41 mm. With biplane registration, a path planned in 3D was projected onto both views with an error of 0.29-0.40 mm.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 机器人辅助血管内介入需要规划三维空间中的导航路径，因为重叠血管会使二维路径规划产生歧义；此类路径只有通过3D/2D配准才能映射到实时图像上。基于中心线的配准常常收敛到邻近血管，尤其是在单视角情况下。受生物视觉启发，提出了形状上下文引导的高斯核配准（SC-GK）。在对数极坐标网格上构建的形状上下文描述子模拟灵长类视网膜-皮层映射，在退火粗配准阶段选择并加权对应点，随后由纯高斯核对位姿进行精调；对称变体（SC-GK-sym）额外加入了目标到模型的项，粒子群优化（PSO）或灰狼优化器（GWO）提供可选的全局初始化。在公开的3D-2D-GS-CA基准（10名患者，每个视角4000个位移）上，SC-GK将单视角配准成功率从高斯核配准的42.3%提升至87.5%（前后位），从14.0%提升至64.3%（侧位）。SC-GK-sym在成功率上与已发表的MGP方法相当（94.9%/71.8%对92.2%/73.2%），而误差仅为后者的一半（0.24/0.28 mm对0.55/0.61 mm）；SC-GK对不完整模型、比例误差和杂散点更具鲁棒性。在初始位移加倍的情况下，群智能初始化将双平面捕获范围从33 mm扩展至41 mm。在双平面配准下，规划的三维路径投影到两个视图上的误差为0.29–0.40 mm。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Proposes shape-context-guided Gaussian kernel registration with swarm-intelligence initialization for rigid 3D/2D registration of cerebral angiograms, improving single-view robustness and accuracy, with biplane projection errors around 0.3-0.4 mm.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出基于形状上下文引导的高斯核配准与群体智能初始化的刚性三维/二维脑血管造影配准方法，提高单视角鲁棒性和精度，双平面投影误差约0.3-0.4毫米。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.37151v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Sheng Cao, Shuxiang Guo, Jian Guo, Chunying Li, Bin Wang, Mingchao Ding</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PathGrow: Learning from Report Errors for Whole-Slide Pathology Reporting</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Whole-slide pathology reporting requires morphology and diagnosis concepts supported by tissue evidence and consistent with medical knowledge. Existing reporting agents can revisit a slide to refine a report, but converting feedback from individual cases into reusable reporting strategies remains challenging. Learning from report errors requires reviewing the evidence behind each judgment and checking what the agent learns against medical knowledge. We introduce PathGrow, a multi-level evidence-guided agent framework for structured WSI reporting. PathGrow records each report concept and its supporting evidence. To learn reusable reporting strategies, it reviews report discrepancies alongside evidence from correctly assessed cases. Proposed updates are checked against fixed medical knowledge and evaluated jointly on validation cases. In five-fold patient-level cross-validation on TCGA, learned experience raises concept balanced accuracy from 0.542 to 0.677 and the Clinical Report Quality Score (CRQS) from -0.010 to 0.328.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 全切片病理报告需要形态学和诊断概念，这些概念需有组织学证据支持，并与医学知识一致。现有的报告智能体可以重新审视切片以完善报告，但将单个病例的反馈转化为可复用的报告策略仍然具有挑战性。从报告错误中学习需要审查每个判断背后的证据，并将智能体所学内容与医学知识进行核对。我们提出了PathGrow，一种用于结构化全切片图像（WSI）报告的多层级证据引导智能体框架。PathGrow记录每个报告概念及其支持证据。为了学习可复用的报告策略，它结合正确评估病例的证据来审查报告差异。拟议的更新会对照固定医学知识进行检查，并在验证病例上联合评估。在TCGA上的五折患者级交叉验证中，习得经验将概念平衡准确率从0.542提升至0.677，临床报告质量评分（CRQS）从-0.010提升至0.328。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: PathGrow is an evidence-guided agent framework for whole-slide pathology reporting that learns reusable reporting strategies from report errors by comparing discrepant cases with evidence-backed correct cases and checking proposed updates against fixed medical knowledge; it improves concept accuracy and clinical report quality on TCGA.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: PathGrow 是一个面向全切片病理报告的多层级证据引导智能体框架，通过结合证据审查报告错误并将更新与医学知识校验，学习可复用的报告策略；在 TCGA 上提升了概念准确率与临床报告质量评分。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.35774v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Hanzhong Zhang, Yupei Zhang, Hao Chen, Hao Li, Chao Li</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MedPreceptor: Decoupled Process Supervision for Active Clinical Inquiry in Multi-Turn Medical Consultations</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely. Existing approaches often fine-tune the Doctor LLM itself, making supervision difficult to reuse across models. We introduce MedPreceptor, an external supervisor that monitors the consultation and intervenes selectively without modifying the Doctor LLM. A two-stage annotation pipeline grounds each intervention decision in the dialogue available at that point to prevent leakage from future turns. We train the supervisor on trajectories generated by three Doctor LLMs and on real doctor-patient dialogues. Our Decision-Guided Selective On-Policy Distillation (DG-OPD) method selects teacher signals based on the intervention decision to teach the supervisor when to intervene and what advice to give. We also introduce the Clinically Annotated Consultation Intervention Benchmark (CACI), which comprises 1,664 expert-annotated consultation states. Across five Doctor LLMs on MAQuE, MedPreceptor improves diagnostic accuracy by up to 10.27 percentage points. Across seven Doctor LLMs on MedDialogRubrics, it improves coverage of clinically important information by up to 7.08 percentage points. For models that did not generate training trajectories, the gains range from 2.65 to 5.24 percentage points on MAQuE and from 4.24 to 5.03 on MedDialogRubrics. On CACI, MedPreceptor achieves 66.11% accuracy and 67.70% F1 for intervention decisions and scores 9.600/12 for corrective advice quality. Code is available at https://github.com/LiliviaWu/MedPreceptor.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 有效的医疗咨询要求临床医生在多轮对话中获取关键信息。无论是临床医生还是医学大语言模型（LLMs），都可能重复提问、遗漏相关证据，或过早作出诊断。现有方法通常对医生大语言模型本身进行微调，这使得监督难以跨模型复用。我们提出了MedPreceptor，一种外部监督器，它监控咨询过程并选择性介入，而无需修改医生大语言模型。一个两阶段标注流程将每次介入决策基于当时可获得的对话信息，以防止未来轮次的信息泄漏。我们使用三个医生大语言模型生成的轨迹以及真实的医患对话来训练该监督器。我们的决策引导的选择性在线策略蒸馏（DG-OPD）方法根据介入决策选择教师信号，以教导监督器何时介入以及提供何种建议。我们还引入了临床标注的咨询干预基准（CACI），该基准包含1,664个专家标注的咨询状态。在MAQuE上对五个医生大语言模型的评估中，MedPreceptor将诊断准确率提升了最多10.27个百分点。在MedDialogRubrics上对七个医生大语言模型的评估中，它将临床重要信息的覆盖率提升了最多7.08个百分点。对于未生成训练轨迹的模型，在MAQuE上的提升范围为2.65至5.24个百分点，在MedDialogRubrics上的提升范围为4.24至5.03个百分点。在CACI上，MedPreceptor在介入决策上达到66.11%的准确率和67.70%的F1分数，纠正性建议质量评分为9.600/12。代码可在https://github.com/LiliviaWu/MedPreceptor获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: MedPreceptor introduces an external supervisor that monitors multi-turn medical consultations and selectively intervenes without modifying the Doctor LLM, improving diagnostic accuracy and clinical information coverage across multiple models via a new distillation method and annotated benchmark.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: MedPreceptor 提出一个外部监督器，在多轮医疗咨询中监测并选择性干预，无需修改医生大模型；通过新的蒸馏方法和标注基准，在多个模型上提升了诊断准确率和临床信息覆盖率。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.36143v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Lili Wu, Lingyun Wu, Bufang Yang, Guoliang Xing, Hongkai Chen</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.2, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Friction Compensation for Improved Sensorless Force Estimation in dVRK-Si</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Accurate tool--tissue force information can enable safer manipulation, haptic feedback, and quantitative tissue assessment in robot-assisted minimally invasive surgery, but adding distal force sensors to surgical instruments remains challenging. Sensorless force estimation instead infers interaction force from robot motion and measured joint effort. Recent work showed that learning-based sensorless force estimation methods that were effective on first-generation da Vinci Research Kit (dVRK) systems degrade substantially on the dVRK-Si. This paper presents a torque-space friction compensation and residual-filtering pipeline for improving sensorless force estimation on the dVRK-Si. Our method identifies joint friction from quasi-static excitation data, trains a friction-separated free-space torque model, applies friction compensation with velocity-dependent scaling, and then filters the remaining residual with a motion-dependent smoothed deadband and exponential moving average. On low-speed contact datasets, friction compensation reduces force-magnitude RMSE from 5.81\,N to 1.30\,N. On a fast/slow hybrid teleoperation dataset, our method reduces RMSE from 2.36\,N to 1.22\,N and reduces the spurious force estimates during free-space motion from 67\% to 11\%. In silicone-phantom palpation, our method reduces mean contact force-magnitude RMSE from 6.65\,N to 1.46\,N and provides tissue stiffness estimates that are more consistent with the force/torque sensor reference. These results suggest that friction compensation, combined with causal residual filtering, can improve dVRK-Si force estimation and enable tissue characterization.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 准确的器械-组织力信息可以实现机器人辅助微创手术中更安全的操作、触觉反馈和定量组织评估，但向手术器械添加远端力传感器仍然具有挑战性。无传感器力估计则从机器人运动和测量的关节力矩中推断交互力。近期研究表明，基于学习的无传感器力估计方法在第一代达芬奇研究套件（dVRK）系统上有效，但在dVRK-Si上性能显著下降。本文提出了一种面向dVRK-Si的扭矩空间摩擦补偿与残差滤波流水线，以改进无传感器力估计。我们的方法从准静态激励数据中识别关节摩擦，训练一个摩擦分离的自由空间扭矩模型，应用带速度相关缩放的摩擦补偿，然后通过运动相关的平滑死区和指数移动平均对剩余残差进行滤波。在低速接触数据集中，摩擦补偿将力幅值均方根误差（RMSE）从5.81\,N降低到1.30\,N。在快/慢混合遥操作数据集中，我们的方法将RMSE从2.36\,N降低到1.22\,N，并将自由空间运动期间的虚假力估计从67\%降低到11\%。在硅胶体模触诊中，我们的方法将平均接触力幅值RMSE从6.65\,N降低到1.46\,N，并提供与力/力矩传感器参考更一致的组织刚度估计。这些结果表明，摩擦补偿结合因果残差滤波可以改进dVRK-Si的力估计，并实现组织表征。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Proposes a friction compensation and residual-filtering pipeline to improve sensorless force estimation on the da Vinci Research Kit Si, substantially reducing force estimation error in contact, teleoperation, and palpation tasks.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出一种摩擦补偿与残差滤波流程，用于改善dVRK-Si手术机器人上的无传感器力估计，在接触、遥操作和触诊任务中显著降低力估计误差。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.35981v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Hao Yang, Jie Ying Wu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.25, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MMPS-TTA: Test-Time Adaptation for Multimodal Polyp Segmentation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Multimodal polyp segmentation models that integrate visual features with the structured lesion attributes often suffer from performance degradation under domain shifts and missing texts, which commonly occur in real-world clinical scenarios. To address these challenges, we propose a novel test-time adaptation framework for multimodal polyp segmentation, named MMPS-TTA, which jointly handles visual domain shifts and textual modality absence during inference.Central to MMPS-TTA is the domain catalyst strategy, which identifies and selectively modulates distribution-shift-sensitive points in shallow-layer features, allowing the adaptation effects to progressively propagate to deeper layers and reduce discrepancies between target-domain representations and source-domain statistics.To address missing textual information, MMPS-TTA further introduces a semantic agent reconstruction strategy, which recovers the structured lesion attributes from an attribute vault through the cross-modal interaction learned by the source multimodal model, enabling robust segmentation when textual guidance is unavailable. Extensive experiments on multimodal polyp segmentation benchmarks demonstrate that MMPS-TTA achieves superior performance under domain-shift and modality-missing scenarios. Additional generalization experiments further validate the effectiveness of the proposed framework across diverse adaptation settings.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 多模态息肉分割模型整合了视觉特征与结构化病变属性，但在实际临床场景中常出现的域偏移和文本缺失情况下，其性能往往会下降。为应对这些挑战，我们提出了一种新颖的多模态息肉分割测试时自适应框架，命名为MMPS-TTA，该框架在推理过程中联合处理视觉域偏移和文本模态缺失问题。MMPS-TTA的核心是域催化剂策略，该策略识别并选择性调制浅层特征中分布偏移敏感的点，使自适应效果逐步传播至更深层，从而减少目标域表示与源域统计量之间的差异。为解决文本信息缺失问题，MMPS-TTA进一步引入语义代理重建策略，通过源多模态模型学习到的跨模态交互，从属性库中恢复结构化病变属性，从而在缺乏文本引导时实现稳健分割。在多模态息肉分割基准上的大量实验表明，MMPS-TTA在域偏移和模态缺失场景下取得了优越性能。额外的泛化实验进一步验证了所提框架在多种自适应设置下的有效性。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: MMPS-TTA proposes a test-time adaptation framework for multimodal polyp segmentation that handles visual domain shifts and missing textual attributes via a domain catalyst strategy and semantic agent reconstruction, improving robustness in clinical deployment.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: MMPS-TTA 提出了一种面向多模态息肉分割的测试时自适应框架，通过领域催化剂策略和语义代理重建来同时应对视觉域偏移和文本模态缺失，提升临床部署中的鲁棒性。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.36867v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zhengyi Liu, Junnan Zhou, Zhiqiu Yu, Xianyong Fang, Zhengzheng Tu, Linbo Wang</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.30000000000000004, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Benchmarking Data-Driven Models for Feedback Control of a Soft Fabric-Based Pneumatic Elbow Actuator</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Soft pneumatic actuators are promising for wearable assistive devices, but their nonlinear dynamics and hysteresis make model-based control challenging. Data-driven models offer a practical alternative to analytical models, yet their predictive accuracy alone does not indicate how well they support feedback control. This work compares autoregressive models with exogenous input (ARX) and Koopman operator-based models within linear quadratic integral (LQI) and model predictive integral (MPCI) controllers, against a proportional-integral-derivative (PID) baseline. All controllers were tuned to a common closed-loop specification and evaluated in setpoint regulation, disturbance rejection, and step tracking experiments on an infant-scale elbow test rig with six fabric-based pneumatic actuators. At matched rise time and overshoot, the model-based controllers required up to $25\%$ lower root-mean-square (RMS) pressure than PID during setpoint regulation and $7-15\%$ lower during step tracking, consistent with their effort-penalizing costs. However, PID reached and held the target ($\pm1.5^\circ$) in the most tracking steps ($52.8\%$ over $32.8-41.1\%$), and no model-based controller recovered from disturbances faster than PID, with MPCI settling roughly three to four times more slowly. Although the ARX model predicted more accurately than the Koopman model over seven steps, neither model performed best across tests; their relative performance depended on the control formulation.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 软体气动执行器在可穿戴辅助设备中具有广阔应用前景，但其非线性动力学和迟滞特性使基于模型的控制面临挑战。数据驱动模型为解析模型提供了一种实用的替代方案，然而其预测精度本身并不能说明它们对反馈控制的支撑效果。本研究在线性二次积分（LQI）和模型预测积分（MPCI）控制器中比较了自回归外生输入模型（ARX）与基于Koopman算子的模型，并以比例-积分-微分（PID）控制作为基线。所有控制器均按统一的闭环规范进行整定，并在配备六个织物基气动执行器的婴儿尺寸肘部测试台上进行了设定值调节、扰动抑制和阶跃跟踪实验。在匹配上升时间和超调量的条件下，基于模型的控制器在设定值调节过程中所需的均方根（RMS）压力比PID低$25\%$，在阶跃跟踪过程中低$7-15\%$，这与其惩罚控制代价的代价函数一致。然而，PID在最多的跟踪步数内达到并维持目标（$\pm1.5^\circ$）（$52.8\%$，而基于模型的控制器为$32.8-41.1\%$），且没有基于模型的控制器能比PID更快地从扰动中恢复，其中MPCI的稳定时间约为PID的三到四倍。尽管ARX模型在七步预测上比Koopman模型更准确，但两种模型均未在所有测试中表现最佳；它们的相对性能取决于控制公式。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Benchmarks ARX and Koopman-based data-driven models within LQI and MPCI controllers against a PID baseline for a soft fabric-based pneumatic elbow actuator, finding that model-based control reduces actuation effort but PID achieves faster target holding and disturbance recovery.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 针对软体织物气动肘关节执行器，对比了ARX/Koopman数据驱动模型在LQI和MPCI控制器中与PID基准的性能，发现模型控制可降低驱动压力消耗，但PID在快速达靶和扰动恢复方面更优。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(5/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.35951v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Mehrnoosh Ayazi, Konstantinos Karydis</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.35000000000000003, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">PriorAdapt: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Patient-specific mask priors are increasingly available in adaptive medical segmentation, but their deployment-time reliability is non-stationary: a prior may be accurate for one case and stale, misregistered, or absent for the next. This exposes a safety-floor problem (prior conditioning can push accuracy below an image-only baseline when the prior is unreliable) that clean-prior evaluation does not reveal. We recast prior conditioning as a design problem and study PriorAdapt, a three-axis design space (entry point, gating granularity, and prior-pathway fallback/initialization) instantiated by three members: input-channel concatenation (PriorAdapt-CC), bottleneck dual-encoder fusion with a presence switch (PriorAdapt-BDE), and dense reliability-gated decoder fusion (PriorAdapt-DRG). Under a matched training budget across three adaptive-radiotherapy benchmarks, the best member depends on the prior's failure mode. Simple input fusion attains the best clean-prior Dice, most clearly on prior-rich benchmarks where the image-only baseline leaves headroom, yet falls below the image-only floor on 11 of 15 corruption cells (4 by more than one patient-level standard error), whereas the presence-aware members BDE and DRG show no meaningful floor violations. A cheap presence switch (BDE) is therefore the practical default, while per-voxel reliability gating (DRG) may be worth its added cost only when the prior is present yet locally wrong, where it matches rather than significantly beats the cheaper switch. Code: https://github.com/ChengyinLee/PriorAdapt</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 患者特定的掩膜先验在自适应医学分割中日益可用，但其部署时的可靠性是非平稳的：一个先验对于某个病例可能准确，而对下一个病例则可能过时、配准错误或缺失。这暴露了一个安全底线问题（当先验不可靠时，先验条件化可能将精度推低至仅基于图像的基线之下），而干净先验评估无法揭示这一问题。我们将先验条件化重新定义为一个设计问题，并研究PriorAdapt——一个三轴设计空间（入口点、门控粒度、先验路径回退/初始化），由三个成员实例化：输入通道拼接（PriorAdapt-CC）、带有存在性开关的瓶颈双编码器融合（PriorAdapt-BDE）和密集可靠性门控解码器融合（PriorAdapt-DRG）。在三个自适应放疗基准上的匹配训练预算下，最佳成员取决于先验的失败模式。简单的输入融合在干净先验Dice上达到最佳，在先验丰富的基准上最为明显，因为此时仅基于图像的基线留有提升空间，但在15个损坏单元中的11个上低于仅基于图像的安全底线（其中4个超过患者级标准误差的一个以上），而具有存在性感知的成员BDE和DRG没有显示出有意义的底线违规。因此，廉价的存在性开关（BDE）是实用的默认选择，而逐体素可靠性门控（DRG）仅在先验存在但局部错误时才可能值得其额外成本，且其表现与更廉价的开关相当，而非显著超越。代码：https://github.com/ChengyinLee/PriorAdapt</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: A study of reliability-aware patient-specific prior conditioning in medical image segmentation, introducing a three-axis design space (entry point, gating granularity, prior-pathway fallback/initialization) and showing that presence-aware fusion avoids safety-floor drops when priors are unreliable, while simple input fusion is best only under clean priors.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文研究医学图像分割中患者特异性先验条件化的可靠性问题，提出三轴设计空间（输入入口、门控粒度、先验路径回退/初始化），并表明在真实部署中先验不可靠时，带存在性感知的融合方法（BDE/DRG）可避免低于无先验基线的安全底线，而简单输入拼接仅在干净先验下表现最好。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(5/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.35931v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Chengyin Li, Qisheng He, Doris N. Rusu, Rafi Ibn Sultan, Anna Lavrova, Anthony Doemer, Eric A. Mellon, Dongxiao Zhu, Kundan S. Thind</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.4, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Anatomical--Functional Perforator Correspondence Measurement by Multimodal DIRT--CTA Fusion in DIEP Flap Planning</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Preoperative perforator assessment for deep inferior epigastric artery perforator (DIEP) flap reconstruction requires anatomical information on candidate vessels and functional information on superficial perfusion. Computed tomography angiography (CTA) provides anatomical perforator references, whereas dynamic infrared thermography (DIRT) captures superficial rewarming after controlled cooling. Objective DIRT--CTA evaluation is challenging because thermographic hotspots and CTA perforator coordinates are related but non-identical measurands. We present a multimodal DIRT--CTA measurement framework defining anatomical--functional correspondence between superficial DIRT rewarming centroids and CTA-derived perforator references. Both modalities were mapped into a shared umbilicus-centered metric coordinate system using time-of-flight (ToF)-assisted image scaling and evaluated with a predefined anatomical correspondence tolerance. In a prospective cohort of 20 patients, 83 CTA-derived perforators were included. At a 30 mm tolerance, accumulated delta-thresholding (ADT) achieved a mean patient-level sensitivity of 65.2% (95% CI, 53.8--76.8%) and a mean CTA-supported hotspot fraction of 39.5% (95% CI, 31.7--48.1%). The median patient-specific linking distance was 18.6 mm (95% CI, 17.4--22.0 mm). Independent expert review of raw DIRT data followed by point-in-region comparison with ADT segmentation yielded concordant assessments in 75/83 evaluations (90.4%). Specification-based ToF propagation yielded a maximum standard scaling contribution of 0.187 mm across accepted ADT links; geometric model differences and an assumed origin-displacement scenario were evaluated separately. The framework converts thermographic hotspot visualization into a reproducible measurement output for interpreting DIRT in relation to CTA, not as a replacement for CTA.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 术前穿支评估用于腹壁下动脉穿支（DIEP）皮瓣重建，需要候选血管的解剖学信息和浅表灌注的功能信息。计算机断层扫描血管造影（CTA）提供解剖学穿支参考，而动态红外热成像（DIRT）则在受控冷却后捕捉浅表复温情况。客观的DIRT–CTA评估具有挑战性，因为热成像热点与CTA穿支坐标是相关但非完全相同的测量量。我们提出了一种多模态DIRT–CTA测量框架，定义了浅表DIRT复温质心与CTA来源穿支参考之间的解剖–功能对应关系。两种模态通过基于飞行时间（ToF）辅助的图像缩放映射到共享的以脐为中心的度量坐标系中，并以预定义的解剖对应容差进行评估。在一项前瞻性队列的20例患者中，共纳入83个CTA来源穿支。在30 mm容差下，累积阈值分割（ADT）实现了平均患者水平敏感性为65.2%（95% CI，53.8–76.8%），平均CTA支持热点比例为39.5%（95% CI，31.7–48.1%）。患者特异性连接距离的中位数为18.6 mm（95% CI，17.4–22.0 mm）。对原始DIRT数据进行独立专家评审，随后与ADT分割结果进行区域点比较，在75/83次评估（90.4%）中得出了一致的结果。基于规范的ToF传播在接受的ADT连接中产生的最大标准缩放贡献为0.187 mm；几何模型差异和假定的原点位移情景分别进行了评估。该框架将热成像热点可视化转换为可重复的测量输出，用于结合CTA解读DIRT，而非取代CTA。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents a multimodal framework that aligns dynamic infrared thermography (DIRT) hotspots with CTA-derived perforator coordinates for DIEP flap planning, using an umbilicus-centered metric system and ToF-assisted scaling. In a 20-patient cohort, the framework achieved moderate sensitivity (~65%) at a 30 mm tolerance and high expert concordance (~90%), converting thermographic visualization into a reproducible measurement of anatomical-functional perforator correspondence.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出一种多模态融合框架，将动态红外热成像（DIRT）热点与CTA-derived穿支坐标在脐中心度量系统中对齐，用于DIEP皮瓣术前规划。在20例患者中，该方法在30 mm容差下达到约65%的敏感性和约90%的专家一致性，将热像可视化转化为可重复的功能-解剖穿支对应测量结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.36212v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Warre Clarys, Jeroen Elegeert, Roanne Van Steen, Simon Verspeek, Filip Thiessen, Gunther Steenackers</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.45, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Ossa: A compact vision-language model trained on 2.36 million question-answer pairs for musculoskeletal radiograph interpretation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Most artificial intelligence systems for musculoskeletal radiographs address one region and one finding, and the field lacks the large image-report and question-answer collections that underpin chest radiograph vision-language models (VLMs). Here we show that a compact VLM fine-tuned on curated multisource data can interpret musculoskeletal radiographs across body regions and tasks. We converted hospital reports, public labels, literature figures and CT projections into 2.36 million question-answer pairs and fine-tuned Ossa, a 4-billion-parameter VLM for nine body regions. Across standardized evaluations against 24 open VLMs (2-321 billion parameters), Ossa had the highest internal AUROC on all ten appendicular findings (mean 0.883 versus 0.759), the highest mean spine AUROC (0.768 versus 0.714; ten open VLMs compared), the highest AUROC on most external test sets, and the best knee osteoarthritis grading and hip-fracture localization. Six readers evaluated 100 of its reports, rating them clinically acceptable in 72.5% of assessments (69.5-74.0% by reader group). After prospective validation, Ossa could support the initial interpretation of musculoskeletal radiographs on site, keeping patient data within the institution.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 大多数用于肌肉骨骼X光片的人工智能系统仅针对单一部位和单一发现，且该领域缺乏支撑胸部X光片视觉语言模型（VLM）的大规模图像-报告及问答数据集。在此，我们展示了一个在精选多源数据上微调的紧凑型视觉语言模型，能够跨身体部位和任务解读肌肉骨骼X光片。我们将医院报告、公开标签、文献图像和CT投影转换为236万个问答对，并微调了Ossa——一个面向九个身体部位的40亿参数视觉语言模型。在与24个开源视觉语言模型（20亿至3210亿参数）的标准化评估对比中，Ossa在全部十项肢端发现中取得了最高的内部AUROC（平均值0.883对0.759），最高的脊柱平均AUROC（0.768对0.714；与十个开源视觉语言模型比较），在大多数外部测试集中取得最高AUROC，并在膝骨关节炎分级和髋部骨折定位方面表现最佳。六名阅片者评估了其中100份报告，在72.5%的评估中将其评定为临床可接受（按阅片者分组为69.5%至74.0%）。经过前瞻性验证后，Ossa可支持现场肌肉骨骼X光片的初步解读，同时将患者数据保留在机构内部。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Authors present Ossa, a 4-billion-parameter vision-language model fine-tuned on 2.36 million question-answer pairs from multisource data to interpret musculoskeletal radiographs across nine body regions; it outperforms larger open VLMs in most benchmarks and achieves 72.5% clinically acceptable report ratings, with prospective validation still needed.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 作者提出Ossa，一个基于236万问答对微调的40亿参数视觉语言模型，用于九个部位的肌肉骨骼X光片解读；在多数基准上优于更大的开源VLM，报告临床可接受率为72.5%，仍需前瞻性验证。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(2/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(5/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(3/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.36975v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jihun Kim, Dong Hyun Kim, Youngmin Kim, Geonhee Lee, Chungmu Jun, Chang Won Park, Youmin Shin, Jiho Song, Soomin Kim, Seowoo Lee, Hong-In Kim, Du Hyun Ro, Young-Gon Kim</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-24 08:37:52 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
