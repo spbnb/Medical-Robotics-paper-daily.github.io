@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 28, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 28, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">ReGaze: Reusable Gaze Memory for Hypothesis-Evidence Dual-Query Radiology Report Generation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Radiologists' gaze links diagnostically relevant image regions to the clinical concepts considered during interpretation. However, existing gaze-guided methods mainly treat eye tracking as sample-specific supervision or input, restricting its benefit to the few studies with gaze annotations. We propose ReGaze, a radiology report generation framework that converts sparse gaze-transcript alignments into a reusable, spatially indexed semantic memory. For a new radiograph, visual patches retrieve clinical semantics only from spatially compatible memory regions, transferring gaze-derived expertise across studies. A hypothesis-evidence dual-query reasoner then separates plausible findings suggested by clinical context and disease-conditioned gaze semantics from patient-specific evidence in the current and optional prior images, before reconciling them through source-aware fusion. At inference, the current radiograph is the only required sample-specific input; clinical context, prior images, and scanpaths are optional. ReGaze achieves state-of-the-art performance on MIMIC-CXR, improving over the strongest prior method by 8.2% in CE recall and 5.3% in CE F1. In zero-shot evaluation on the external IU X-Ray test set, it improves CE recall and GREEN over the strongest prior methods by 6.1% and 8.9%, respectively. These results demonstrate that sparse gaze annotations can provide reusable knowledge for image-only report generation.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+放射科医生的注视将诊断相关的图像区域与解读过程中考虑的临床概念联系起来。然而，现有的注视引导方法主要将眼动追踪视为样本特定的监督信号或输入，从而将其益处局限于少数具有注视标注的研究中。我们提出了ReGaze，一种放射学报告生成框架，将稀疏的注视-文本对齐转换为可重用的、空间索引的语义记忆。对于新的放射影像，视觉补丁仅从空间兼容的记忆区域检索临床语义，从而跨研究迁移注视衍生的专家知识。随后，假设-证据双查询推理器将临床上下文和疾病条件化注视语义所提示的合理发现，与当前及可选先验图像中的患者特定证据分离，并通过来源感知融合加以调和。在推理时，当前放射影像是唯一必需的样本特定输入；临床上下文、先验图像和注视路径均为可选项。ReGaze在MIMIC-CXR上达到了最先进的性能，CE召回率比最强先前方法提高了8.2%，CE F1提高了5.3%。在外部IU X-Ray测试集的零样本评估中，CE召回率和GREEN分别比最强先前方法提高了6.1%和8.9%。这些结果表明，稀疏的注视标注可以为仅基于图像的报告生成提供可重用的知识。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: ReGaze converts sparse radiologist gaze-transcript alignments into reusable, spatially indexed semantic memory for radiology report generation, and uses a hypothesis-evidence dual-query reasoner to separate plausible clinical findings from patient-specific evidence. It achieves state-of-the-art results on MIMIC-CXR and strong zero-shot performance on IU X-Ray, requiring only the current radiograph at inference.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: ReGaze 将稀疏的放射科医师眼球注视与文本对齐信息转化为可复用的空间索引语义记忆，并通过假设-证据双查询推理器来区分临床合理发现与患者特异性证据，从而生成放射学报告。在 MIMIC-CXR 上达到最先进水平，在 IU X-Ray 上零样本表现优异，推理时仅需当前X光图像。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.43016v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Tao Yang, Linchao He, Jingjing Wei, Nan Zhou, Zhenghao Li, Yulong Ji, Yi Zhang, Hu Chen</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Explainable Reinforcement Learning with Continuous Action Control for Automated Prostate Cancer Intensity Modulated Radiotherapy Planning</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Deep reinforcement learning (DRL) can automate the time-consuming trial-and-error adjustment of treatment planning parameters (TPPs) in inverse radiotherapy planning. However, existing DRL agents rely on discrete actions with predefined adjustment magnitudes, which limits planning efficiency. This study presents a continuous-action actor-critic with experience replay (cACER) agent for automated prostate intensity-modulated radiation therapy (IMRT) planning, together with a real-time explainable artificial intelligence (EXAI) module. Based on dose-volume histogram (DVH) inputs, the agent used a single action to select one of three TPPs, namely the weighting factors of the planning target volume (PTV), bladder, and rectum, together with its adjustment magnitude. At each planning step, the EXAI module used integrated gradients (IG) to quantify the contribution of each structure's DVH to the agent's decision, providing human planners with real-time interpretation of the planning process. Trained on a single patient, the agent was tested on 49 independent patients with five random TPP initializations per patient (245 cases) and compared with a discrete ACER agent. Both agents achieved a final plan score of $8.9 \pm 0.5$ out of 9, with 97.1% of cases reaching the maximum score, while cACER required fewer planning steps ($4.3 \pm 2.1$ vs. $9.3 \pm 4.0,\ p < 0.001$). IG analysis showed how structures violating the clinical criteria contributed to the agent's decisions. These results demonstrate that continuous actions can substantially improve the efficiency of DRL-based treatment planning without compromising plan quality, while the real-time EXAI module provides human planners with transparent interpretation of the agent's decisions.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+深度强化学习（DRL）能够自动化调强放射治疗计划中耗时的试错式治疗计划参数（TPP）调整。然而，现有DRL智能体依赖具有预设调整幅度的离散动作，这限制了计划效率。本研究提出了一种基于连续动作的带经验回放的演员-评论家（cACER）智能体，用于自动化前列腺调强放射治疗（IMRT）计划，并集成实时可解释人工智能（EXAI）模块。基于剂量-体积直方图（DVH）输入，该智能体使用单一动作来选择三个TPP之一，即计划靶区（PTV）、膀胱和直肠的权重因子，同时确定其调整幅度。在每个计划步骤中，EXAI模块使用积分梯度（IG）量化每个结构DVH对智能体决策的贡献，为人类计划者提供计划过程的实时解释。该智能体在单例患者上训练，并在49例独立患者上测试，每例患者采用5种随机TPP初始化（共245例），并与离散ACER智能体进行比较。两种智能体均达到最终计划评分9分中的$8.9 \pm 0.5$，97.1%的病例达到最高分，而cACER所需的计划步骤更少（$4.3 \pm 2.1$对$9.3 \pm 4.0,\ p < 0.001$）。IG分析显示了违反临床标准的结构如何影响智能体的决策。这些结果表明，连续动作能够在不损害计划质量的前提下显著提高基于DRL的治疗计划效率，而实时EXAI模块为人类计划者提供了对智能体决策的透明解释。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: This paper introduces cACER, a continuous-action deep RL agent for automated prostate IMRT planning, with a real-time integrated-gradients explainability module. It matches the plan quality of a discrete-action agent while needing substantially fewer planning steps.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 本文提出cACER，一种用于自动前列腺IMRT计划的连续动作深度强化学习智能体，并配有基于积分梯度的实时可解释模块。与离散动作智能体相比，它在保持计划质量的同时大幅减少了规划步数。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.43107v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Md Mainul Abrar, Girish Sunkadakatte Chandrappa, Yujie Chi</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MedF$^2$Route: Evidence-Routed Graph Verification for Hallucination Detection in Clinical LVLMs</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Hallucination detection in clinical large vision-language models requires cross-verifying heterogeneous evidence, including patient text and images for faithfulness, and medical knowledge for factuality. However, existing pipelines either verify these dimensions in isolation or conflate them into a uniform process, potentially causing evidence misalignment that limits detection precision. Consequently, we posit that the essence of black-box hallucination detection is an evidence routing problem and propose \textbf{MedF$^2$Route}, an Evidence-Routed Graph Verification Framework for both Faithfulness and Factuality hallucination detection. Specifically, it first transforms free-text clinical queries and model responses into structured graphs, partitioning the response graph into independent subgraphs to separate patient-specific grounding from knowledge-based diagnostic inference. An evidence-aware routing and verification mechanism then dynamically dispatches response triplets in these subgraphs to their dedicated heterogeneous evidence sources for targeted verification. Experiments on our MedF$^2$Bench diagnostic benchmark show that our framework outperforms state-of-the-art baselines, notably improving detection precision. Overall, MedF$^2$Route enables professional and precise detection of clinical hallucinations, underpinning the trustworthiness of clinical LVLMs. The code and data are available at https://github.com/Agentic-CliniAI/MedF2Route.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘要：
+临床大型视觉-语言模型中的幻觉检测需要交叉验证异构证据，包括用于忠实性的患者文本与图像，以及用于事实性的医学知识。然而，现有流程要么孤立地验证这些维度，要么将它们合并为统一过程，可能导致证据错位而限制检测精度。因此，我们提出黑箱幻觉检测的本质是一个证据路由问题，并提出了\textbf{MedF$^2$Route}——一种面向忠实性和事实性幻觉检测的证据路由图验证框架。具体而言，该框架首先将自由文本临床查询和模型响应转换为结构化图谱，将响应图谱划分为独立子图，以区分患者特定依据与基于知识的诊断推理。随后，一种证据感知的路由与验证机制将子图中的响应三元组动态分派至其专用的异构证据源进行针对性验证。在我们构建的MedF$^2$Bench诊断基准上的实验表明，该框架优于最先进的基线方法，尤其在检测精度方面取得了显著提升。总体而言，MedF$^2$Route能够实现专业且精准的临床幻觉检测，为临床大型视觉-语言模型的可信性提供支撑。代码和数据可在https://github.com/Agentic-CliniAI/MedF2Route获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents MedF2Route, a graph-based evidence-routing framework for detecting hallucinations in clinical LVLMs by separating patient-specific grounding from medical-knowledge verification and routing response triplets to specialized evidence sources, achieving state-of-the-art results on MedF2Bench.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出MedF2Route，一种基于图与证据路由的临床LVLM幻觉检测框架，将患者特定事实核查与医学知识验证分离，并将响应三元组路由到专门证据源，在MedF2Bench上取得最先进结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.42974v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Xiao Song, Ruiying Chen, Haonan Qin, Jianyuan Huang, Yuqi Fang, Caifeng Shan</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-29 09:18:01 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>

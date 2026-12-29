@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 27, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 27, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">X2V: Deformable 2D/3D Registration from Intraoperative X-ray to Volume via Motion Manifold Learning</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> We present X2V, a method for recovering deformable respiratory motion from a single intraoperative X-ray in previously unseen patients, without per-patient models or optimization. Existing single-view methods are either patient-specific or, when trained across patients, constrain motion with a linear subspace or direct regression. X2V constrains the deformation to a respiratory motion manifold learned from population inspiration-expiration CT and parameterized in the space of stationary velocity fields, whose exponential yields smooth, invertible deformations. At inference, a lightweight encoder maps the input X-ray onto the learned motion manifold in a single forward pass, without the target volume or test-time optimization. Under leave-one-case-out evaluation on the DIR-Lab COPD cohort, X2V reduces 3D landmark error from 16.25 to 11.12 mm with one projection as input, improving on the four-view LiftReg baseline by 22% while producing fold-free deformations, where LiftReg folds on every case. The same manifold, reused unchanged, transfers to a second cohort with a different acquisition protocol, where X2V again improves on four-view LiftReg (4.70 vs 6.23 mm). These gains are driven by the learned population motion prior, which carries over to unseen patients without any patient-specific training.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 我们提出X2V，一种从单张术中X光片中恢复先前未见患者可变形呼吸运动的方法，无需针对患者的模型或优化。现有的单视图方法要么是患者特定的，要么在跨患者训练时，通过线性子空间或直接回归来约束运动。X2V将变形约束到一个呼吸运动流形上，该流形从群体吸气-呼气CT中学习，并在 stationary velocity fields 的空间中参数化，其指数映射产生平滑、可逆的变形。在推理时，一个轻量级编码器在单次前向传播中将输入X光片映射到学习到的运动流形上，无需目标体积或测试时优化。在DIR-Lab COPD队列上的留一病例评估中，X2V以单张投影作为输入，将3D地标误差从16.25毫米降至11.12毫米，相比四视图LiftReg基线提升了22%，同时产生无折叠变形，而LiftReg在每个病例上都出现折叠。相同的流形，原封不动地复用，可迁移到具有不同采集协议的第二个队列，其中X2V再次优于四视图LiftReg（4.70毫米对比6.23毫米）。这些收益源于学习到的群体运动先验，该先验可迁移至未见患者，无需任何患者特定训练。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: X2V learns a population-level respiratory motion manifold from CT and maps a single intraoperative X-ray to deformable 2D/3D registration in one forward pass, eliminating patient-specific optimization and improving accuracy over multi-view baselines.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: X2V 从群体CT中学习呼吸运动流形，并通过单张术中X光前向推理实现形变2D/3D配准，无需逐患者优化，且精度优于多视角基准方法。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.42824v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Siddharth Mangipudi, Naren Akash, P. J. Narayanan</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">InquiryDx: Diagnostic-State-Guided Active Evidence Acquisition for Clinical Diagnosis</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Large language models (LLMs) reason well over fixed case narratives, while recent medical agents extend diagnosis to multi-turn inquiry. Yet clinical diagnosis under incomplete information requires more than sustaining a dialogue. It couples two evolving processes: eliciting high-value evidence and revising the diagnostic hypotheses that determine what to ask next. Because each answer reshapes the differential, effective inquiry must adapt across rounds; indiscriminate questioning instead increases patient burden and computational cost without necessarily reducing diagnostic uncertainty. We present InquiryDx, an inquiry-centered system that closes this loop in a case-record-conditioned patient-agent environment, where hidden record evidence is revealed only through targeted questions. The Clinical Inquirer first learns reliable consultation behavior through supervised fine-tuning and is then optimized with multi-turn group relative policy optimization (GRPO), using complementary process- and outcome-level rewards to promote diagnosis-relevant and efficient question selection. After each consultation, a retrieval-supported, delta-aware multidisciplinary diagnostic team with lightweight GA-style refinement (GA-MDT) audits newly acquired evidence and contradictions, updates the ranked differential and unresolved gaps, and distills the highest-priority information need into feedback for the next round. Across 1,664 cases from three long-form clinical collections, InquiryDx achieves the best top-1 accuracy and average rank among the compared methods: its pooled top-1 accuracy reaches 59.80%, 21.82 percentage points above the strongest external baseline. Together, these results show that diagnostic-state-guided inquiry improves both diagnostic quality and evidence-acquisition efficiency under incomplete information.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 大型语言模型（LLMs）在固定病例叙述上表现出良好的推理能力，而近期的医疗智能体将诊断扩展至多轮问询。然而，在不完整信息下的临床诊断不仅仅需要维持对话，它耦合了两个动态过程：获取高价值证据，以及修订决定下一步询问内容的诊断假设。由于每个回答都会重塑鉴别诊断，有效的问询必须跨轮次自适应；而无差别提问则会增加患者负担和计算成本，却未必能降低诊断不确定性。我们提出了InquiryDx，一个以问询为中心的系统，在基于病例记录条件化的患者-智能体环境中闭环这一过程，其中隐藏的记录证据只能通过针对性提问来揭示。临床问询器首先通过监督微调学习可靠的会诊行为，随后使用多轮组相对策略优化（GRPO）进行优化，并利用互补的过程级和结果级奖励来促进与诊断相关且高效的问题选择。每次会诊后，一个由检索支持、增量感知的多学科诊疗团队，配备轻量级遗传算法风格的精炼模块（GA-MDT），会审计新获得的证据与矛盾之处，更新排序鉴别诊断和未解决的缺口，并将最高优先级的信</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: InquiryDx is a clinical diagnosis agent that couples active evidence acquisition with diagnostic-state updates: a fine-tuned and GRPO-optimized inquirer asks targeted questions, while a retrieval-supported, delta-aware multidisciplinary team refines the differential and prioritizes the next information need. On 1,664 long-form clinical cases, it outperforms external baselines by a large margin in top-1 diagnostic accuracy and average rank.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: InquiryDx 是一种面向临床诊断的医疗智能体，将主动获取证据与诊断状态更新相结合：通过监督微调和GRPO优化的询问者提出针对性问题，由检索增强、增量感知的多学科团队细化鉴别诊断并确定下一信息需求。在1,664例长程临床病例中，其top-1诊断准确率和平均排名显著优于外部基线。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.42580v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Wanle Zhong, Keman Huang, Xiaoyong Du</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CILMPLite: A Clinician-Inspired Vision Language Network for the Diagnosis of Potentially Malignant Oral Disorders and Cancer</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Oral pathologists do not diagnose from pixels alone: they locate a lesion, describe its findings and correlate them with the known description of each disease. Most AI models for oral-lesion photographs skip this step and cannot say which clinical finding supported a decision. We propose CILMP-Lite, a lightweight clinician-inspired vision-language network that classifies aphthous ulcer, leukoplakia, oral lichen planus, oral submucous fibrosis, oral squamous cell carcinoma (SCC) and normal mucosa from intraoral photographs. A MobileNetV2 encoder extracts visual findings, which a rank-16 cross-projection maps into a text space. There they are correlated, by cosine attention, with fixed clinical-knowledge prototypes built from clinician-written descriptions of each disease and encoded once by a frozen MiniLM sentence encoder. The matched clinical knowledge is fused with the visual evidence for diagnosis, and Grad-CAM shows where the evidence lies. The model has 2.68 M parameters and needs no text at inference; an optional YOLO module provides lesion localisation. On 272 development images CILMP-Lite reached macro-F1 0.78. Trained on 1,295 images, it reached 98.46% test accuracy (macro-F1 0.985) and 96.60% on a supplementary 235-image set; both are internal, image-level estimates from the same source pool. A short analysis shows that the design keeps all visual evidence, adds under 5% parameters, and that overlap between disease descriptions indicates which diseases are likely to be confused. The model is packaged in a Streamlit application for chairside decision support, returning a ranked differential and Grad-CAM map in under 0.1 s on a laptop CPU. The system supports, rather than replaces, clinicians and biopsy; patient-level external validation is needed before clinical use.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 口腔病理学家并非仅凭像素进行诊断：他们会定位病灶，描述其表现，并将其与每种疾病的已知描述相关联。大多数面向口腔病变照片的AI模型跳过了这一步骤，无法说明是哪项临床发现支撑了诊断决策。我们提出了CILMP-Lite，一种轻量级、受临床医生启发的视觉-语言网络，用于从口内照片中对阿弗他溃疡、白斑、口腔扁平苔藓、口腔黏膜下纤维化、口腔鳞状细胞癌（SCC）和正常黏膜进行分类。MobileNetV2编码器提取视觉表现，随后通过秩为16的交叉投影将其映射到文本空间。在文本空间中，通过余弦注意力将这些视觉表现与固定的临床知识原型进行关联，这些原型基于临床医生对每种疾病的描述构建，并由冻结的MiniLM句子编码器一次性编码。匹配到的临床知识与视觉证据相融合以进行诊断，Grad-CAM则显示证据所在位置。该模型仅有268万参数，推理时无需文本输入；可选的YOLO模块提供病灶定位功能。在272张开发图像上，CILMP-Lite达到了宏观F1值0.78。在1295张图像上训练后，测试准确率达到98.46%（宏观F1值为0.985），在补充的235张图像集上准确率为96.60%；两者均为来自同一来源池的内部图像级评估。简短分析表明，该设计保留了全部视觉证据，仅增加不到5%的参数，且疾病描述之间的重叠可指示哪些疾病容易被混淆。该模型被打包为Streamlit应用，用于椅旁决策支持，在笔记本电脑CPU上可在0.1秒内返回排序鉴别诊断列表和Grad-CAM热力图。该系统旨在辅助而非取代临床医生和活检；在临床使用前需进行患者层面的外部验证。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: CILMPLite is a lightweight clinician-inspired vision-language network that classifies oral lesions and cancer from intraoral photos by matching visual features to fixed clinical-knowledge prototypes, achieving high internal accuracy with explainable Grad-CAM maps and low computational cost, though external validation is still needed.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: CILMPLite 是一种轻量级、受临床医生启发的视觉-语言网络，通过将口腔内照片的视觉特征与固定的临床知识原型进行匹配来分类口腔病变和癌症，在内部数据上取得了较高准确率，并提供了可解释的 Grad-CAM 热图，且计算成本低，但仍需外部验证。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.42787v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Nimai Chand Das Adhikari, Arpana Alka, Aritra Roy, Jigar Prakash Chandra Thakkar, Amena Ranginwala</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">CA-Seg: An attribute-based medical image segmentation framework for unified out-of-distribution medical image segmentation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Accurate medical image segmentation is challenging due to the high variance of out-of-distribution (OOD) data, which is costly for acquisition and annotation. However, existing methods often focus on the sub-scenarios of the OOD problem (eg, Domain generalization) and approach this via a pretraining and fine-tuning domain adaptation paradigm, which does not explicitly utilize the intrinsic semantic relationship among those OOD tasks. To address this problem, we introduce a novel Attribute-Based Segmentation (CA-Seg) method to unify the OOD problems, where only the OOD object class semantic information is required to bridge the domain gap. CA-Seg contains two stages of learning: high-level semantic abstraction learning and low-level visual pattern learning. In the first stage of the training phase, we extract morphological knowledge of the tissue/organ of interest using an off-the-shelf Vision-Language Model (VLM), leveraging its rich language and image pattern association ability to describe class semantics into a set of human-understandable text attributes. Subsequently, the concepts serve as a condition to guide the low-level visual pattern learning by using the flow-matching or dice loss. During the adaptation phase, CA-Seg only requires the OOD class labels to rebind the attributes and the target object class to achieve good segmentation performance. CA-Seg addresses the limitations of data scarcity in the broad OOD problems and is computationally efficient in adapting to the OOD data, making it ideal in resource-constrained settings. We evaluated CA-Seg on 3 common OOD tasks in medical image segmentation, demonstrating a high cross-domain segmentation performance with limited data availability. Our code is available at https://github.com/iClaude1998/CA-seg</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 摘 要：准确的医学图像分割因分布外（OOD）数据的高方差而具有挑战性，这类数据的获取和标注成本高昂。然而，现有方法通常聚焦于OOD问题的子场景（如域泛化），并通过预训练加微调的域适应范式进行处理，这种方式并未显式利用这些OOD任务之间内在的语义关联。为解决这一问题，我们提出了一种新颖的基于属性分割（CA-Seg）方法，用以统一各类OOD问题，该方法仅需OOD目标类别的语义信息即可弥合域差距。CA-Seg包含两个学习阶段：高层语义抽象学习和低层视觉模式学习。在训练阶段的第一阶段，我们利用现成的视觉-语言模型（VLM）提取目标组织/器官的形态学知识，借助其丰富的语言与图像模式关联能力，将类别语义描述为一组人类可理解的文本属性。随后，这些概念作为条件，通过流匹配或Dice损失指导低层视觉模式学习。在适应阶段，CA-Seg仅需OOD类别标签即可重新绑定属性与目标对象类别，从而实现良好的分割性能。CA-Seg解决了广泛OOD问题中数据稀缺的局限性，并且在适应OOD数据时计算效率高，特别适用于资源受限场景。我们在医学图像分割中的3项常见OOD任务上评估了CA-Seg，证明了其在有限数据可用性下具有出色的跨域分割性能。我们的代码可在 https://github.com/iClaude1998/CA-seg 获取。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: CA-Seg proposes a unified attribute-based segmentation framework for out-of-distribution medical image segmentation, using a vision-language model to extract semantic text attributes and guiding low-level visual pattern learning via flow-matching or dice loss, requiring only OOD class labels for adaptation.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: CA-Seg 提出了一种统一的基于属性的医学图像分割框架，用于分布外（OOD）医学图像分割；它利用视觉语言模型提取语义文本属性，并通过 flow-matching 或 dice loss 引导底层视觉模式学习，在适配阶段仅需 OOD 类别标签即可完成分割。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(2/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(3/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.42455v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Yunxiang Liu, Johan Verjans, Vu Minh Hieu Phan, Zhibin Liao</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-29 09:33:36 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
