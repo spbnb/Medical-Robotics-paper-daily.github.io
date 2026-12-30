@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArXiv FBG + Surgical Robotics Papers (FBG/Surgical Navigation/Bronchoscopy/Soft Robotics/VLA) - December 29, 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.dev.js"></script>
+    <!-- Example using Font Awesome (replace with your preferred icon library if needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            /* New Palette: Light, Clean, Futuristic with Tsinghua Purple accents */
+            --bg-color: #f8fafc; /* Tailwind slate-50 (Very Light Gray) */
+            --card-bg-color: #ffffff; /* White */
+            --text-color: #1e293b; /* Tailwind slate-800 (Dark Gray-Blue) */
+            --text-muted-color: #64748b; /* Tailwind slate-500 (Medium Gray-Blue) */
+            --header-color: #0f172a; /* Tailwind slate-900 (Very Dark Blue) */
+            --highlight-primary: #7B2C9F; /* Tsinghua Purple */
+            --highlight-secondary: #B794D3; /* Light Tsinghua Purple */
+            --border-color: #e2e8f0; /* Tailwind slate-200 (Light Gray) */
+            --shadow-color: rgba(15, 23, 42, 0.08); /* Subtle shadow based on slate-900 */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            gap: 1.5rem; /* Tailwind gap-6 */
+            grid-template-columns: 1fr; /* Force single column */
+            padding-bottom: 4rem; /* Add padding at the bottom */
+        }
+
+        .bento-item {
+            /* Apply semi-transparent white background and blur */
+            background-color: rgba(255, 255, 255, 0.7); /* White with 70% opacity */
+            backdrop-filter: blur(10px); /* Apply blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari prefix */
+            border-radius: 1rem; /* Slightly larger radius */
+            padding: 1.75rem; /* Slightly more padding */
+            border: 1px solid rgba(226, 232, 240, 0.5); /* Lighter border with transparency */
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, background-color 0.3s ease-out;
+            overflow: hidden; /* Ensure content doesn't overflow */
+            position: relative; /* For potential pseudo-elements */
+        }
+
+        /* Removed ::before pseudo-element for a cleaner look */
+
+
+        .bento-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px var(--shadow-color), 0 4px 8px rgba(15, 23, 42, 0.06); /* Adjusted hover shadow */
+        }
+
+        .paper-title {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            font-weight: 600; /* Tailwind font-semibold */
+            color: var(--highlight-primary); /* Use new primary highlight */
+            margin-bottom: 0.75rem; /* Tailwind mb-3 */
+            line-height: 1.4;
+        }
+
+        .paper-summary {
+            font-size: 0.875rem; /* Tailwind text-sm */
+            color: var(--text-muted-color);
+            margin-bottom: 1.25rem; /* Tailwind mb-5 */
+            line-height: 1.6;
+        }
+
+        .paper-link {
+            display: inline-flex; /* Use flex for icon alignment */
+            align-items: center;
+            font-size: 0.875rem; /* Tailwind text-sm */
+            font-weight: 600;
+            color: var(--highlight-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem; /* Add padding */
+            border-radius: 0.5rem; /* Slightly rounder */
+            background-color: rgba(123, 44, 159, 0.08); /* Subtle purple background */
+            border: 1px solid rgba(123, 44, 159, 0.2);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .paper-link i {
+            margin-right: 0.5rem; /* Tailwind mr-2 */
+            transition: transform 0.3s ease;
+        }
+
+        .paper-link:hover {
+            background-color: rgba(123, 44, 159, 0.15);
+            color: #6B1F8F; /* Darker purple on hover */
+            transform: translateY(-1px);
+        }
+        .paper-link:hover i {
+             transform: translateX(2px);
+        }
+
+        .paper-authors {
+            font-size: 0.75rem; /* Tailwind text-xs */
+            color: var(--text-muted-color);
+            margin-top: 1rem; /* Tailwind mt-4 */
+            font-style: italic;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem; /* Tailwind mb-12 */
+            padding-top: 3rem; /* Tailwind pt-12 */
+        }
+
+        .header h1 {
+            font-size: 2.5rem; /* Tailwind text-4xl or 5xl */
+            font-weight: 700; /* Tailwind font-bold */
+            color: var(--header-color);
+            letter-spacing: -0.025em; /* Tailwind tracking-tight */
+            margin-bottom: 0.5rem;
+            /* Optional: Add a subtle text gradient (Tsinghua Purple) */
+            /* background: linear-gradient(90deg, var(--highlight-primary), var(--highlight-secondary)); */
+            /* -webkit-background-clip: text; */
+            /* -webkit-text-fill-color: transparent; */
+        }
+
+        .header p {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: var(--text-muted-color);
+            margin-top: 0.5rem; /* Tailwind mt-2 */
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted-color);
+            font-size: 0.875rem; /* Tailwind text-sm */
+            padding-top: 2rem;
+            padding-bottom: 2rem; /* Tailwind py-8 */
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Simple line graphic element (optional) */
+        .line-graphic {
+            height: 1px; /* Thinner line */
+            background: linear-gradient(90deg, rgba(123, 44, 159, 0), var(--highlight-primary), rgba(123, 44, 159, 0));
+            opacity: 0.6;
+            margin: 1.5rem 0; /* Adjust margin */
+        }
+
+        /* Framer Motion requires the script, styles enhance appearance */
+        [data-motion-element] {
+             /* Base styles for elements animated by Framer Motion */
+        }
+
+        .paper-tldr {
+            font-size: 0.95rem; /* Slightly bigger than summary */
+            color: #475569; /* Changed to Tailwind slate-600 (slightly darker than summary) */
+            margin-top: 0.75rem; /* Tailwind mt-3 */
+            margin-bottom: 0.75rem; /* Tailwind mb-2 */
+            /* font-style: italic; */
+            font-weight: bold;
+        }
+
+        .paper-rating {
+            margin-top: 1rem; /* Tailwind mt-4 */
+            margin-bottom: 1rem; /* Tailwind mb-4 */
+            color: #f59e0b; /* Tailwind amber-500 */
+        }
+
+        .paper-rating i {
+            margin-right: 0.125rem; /* Tailwind mr-0.5 */
+        }
+
+        /* Apply consistent star color to sub-ratings */
+        .paper-sub-ratings .rating-item i {
+            color: #f59e0b; /* Match overall rating star color (amber-500) */
+            margin-right: 0.125rem; /* Consistent spacing */
+        }
+
+    </style>
+</head>
+<body class="container mx-auto px-4 antialiased">
+
+    <motion.div
+        initial="{ opacity: 0, y: -30 }"
+        animate="{ opacity: 1, y: 0 }"
+        transition="{ duration: 0.6, ease: 'easeOut' }"
+        class="header"
+        data-motion-element
+    >
+        <h1>FBG + Surgical Robotics Daily Papers</h1>
+        <p>Daily papers on FBG sensing algorithms, surgical robotics/navigation, bronchoscopy navigation, soft robotics, and VLA-based methods</p>
+        <p>December 29, 2026</p>
+        <div class="line-graphic mt-4 mb-8 mx-auto w-1/4"></div> <!-- Added line graphic -->
+    </motion.div>
+
+    <div class="bento-grid" id="paper-grid">
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.0, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">SurgMotion-V2: A Video-Native Paradigm for Hour-Scale Multimodal Surgical Video Understanding</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Surgical videos can span hours. Processing short clips or sparse frames can duplicate work, strain GPU memory, and separate live monitoring from post-operative review. We present SurgMotion-V2, a video-native paradigm for hour-scale multimodal surgical video understanding. Unified sequence and language modeling interleaves video frames and text in one causal stream with task-adaptive prediction slots for frame-by-frame recognition, live dialogue, and full-video review. Natural-language phase names and OSATS rubrics unify procedures and grading scales. SurgMotion-V2 trains on long recordings in continuous chunks and encodes each live frame once, reducing peak training activation memory by 93%-98% and eliminating over 98% of redundant clip re-encodings. Decoupled memory inspects local 2D anatomy without caching dense image patches in sequence memory, reducing 1-hour key-value memory by 89%-96% to support a 1-hour active context and unbounded multi-hour streaming. Evaluated against 27 baselines across 19 public benchmarks and 10 multi-center clinical cohorts spanning online phase, action-triplet, and bleeding recognition, streaming narration, streaming visual question answering (VQA), offline skill assessment, and offline VQA, SurgMotion-V2 ranks first on the primary metric in 28 of 29 evaluations. On public benchmarks, it raises workflow macro-F1 from 70.5% to 82.1%, triplet mAP from 30.0% to 37.3%, and skill macro-F1 from 55.7% to 69.6%, wins 63%-85% of streaming narration comparisons, and lifts the streaming VQA score from 20.0 to 75.4 and offline HeiCo-FOCUS VQA accuracy from 17.7% to 51.1%. The 10 clinical cohorts span 6 tertiary hospitals and an external laparoscopic registry. Without hospital labels, SurgMotion-V2 leads zero-shot external bleeding detection and multi-center workflow recognition. After fine-tuning, it ranks first on all 8 hospital workflow cohorts.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 手术视频可持续数小时。处理短片段或稀疏帧会造成重复工作、占用GPU内存，并将实时监控与术后回顾割裂开来。我们提出SurgMotion-V2，一种面向小时级多模态手术视频理解的视频原生范式。统一的序列与语言建模将视频帧和文本交织在一个因果流中，并通过任务自适应预测槽实现逐帧识别、实时对话和全视频回顾。自然语言阶段名称和OSATS评分量表统一了手术流程与评分标准。SurgMotion-V2以连续块形式在长记录上训练，并对每个实时帧仅编码一次，将峰值训练激活内存降低93%-98%，并消除了超过98%的冗余片段重复编码。解耦内存检查局部2D解剖结构，无需在序列内存中缓存密集图像块，将1小时键值内存减少89%-96%，从而支持1小时活动上下文和无界的多小时流式处理。在19个公共基准和10个多中心临床队列中，针对在线阶段识别、动作三元组识别、出血识别、流式叙述、流式视觉问答（VQA）、离线技能评估和离线VQA等任务，与27个基线方法进行比较，SurgMotion-V2在29项评估中的28项主要指标上排名第一。在公共基准上，其工作流宏F1从70.5%提升至82.1%，三元组mAP从30.0%提升至37.3%，技能宏F1从55.7%提升至69.6%，在流式叙述对比中获胜63%-85%，流式VQA得分从20.0提升至75.4，离线HeiCo-FOCUS VQA准确率从17.7%提升至51.1%。10个临床队列涵盖6家三甲医院和一个外部腹腔镜登记数据集。在没有医院标签的情况下，SurgMotion-V2在零样本外部出血检测和多中心工作流识别中领先。微调后，它在全部8个医院工作流队列中均排名第一。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: SurgMotion-V2 presents a video-native unified sequence/language modeling paradigm for hour-scale multimodal surgical video understanding, with task-adaptive prediction slots and decoupled memory to reduce training memory and redundant encoding. It achieves state-of-the-art results across 19 public benchmarks and 10 multi-center clinical cohorts.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: SurgMotion-V2提出了一种面向小时级多模态手术视频理解的视频原生统一序列/语言建模范式，通过任务自适应预测槽和解耦内存在降低显存占用和冗余编码的同时，在多个公开基准和临床队列上取得领先结果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(9/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.44131v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Jinlin Wu, Julien Quarez, Haotian Zheng, Rui Tang, Wei Pan, Jing Dai, Miao Xu, Alejandro Granados, Lehan He, Yaxin Hu, Jinpeng Li, Huarui Wu, Qiuyu Yu, Hongkuan Shi, Tao Shi, Tao Lin, Xiaofan Ye, Lei Shi, Huai Liao, Ming Feng, Linbo Cai, Danny T. M. Chan, Wai S. Poon, Sebastien Ourselin, Gaofeng Meng, Dong Yi, Zhen Lei, Hongbin Liu</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.05, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">Configuration Control of Underactuated Soft Manipulators Using Discrete Elastic Rod Dynamics</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Soft robots are highly deformable and compliant to external loading, making accurate modeling and control challenging. Many existing control-oriented models rely on the piecewise constant curvature (PCC) assumption to reduce computational complexity. However, most soft robots operate under non-PCC loading, e.g. gravity. Higher-fidelity approaches, such as Cosserat rod models, can capture these deformations but often require computationally intensive numerical solutions. To address this trade-off, this paper proposes a loading-aware modeling and control framework for underactuated soft robots based on the Discrete Elastic Rod (DER) formulation. The proposed framework explicitly incorporates external loads into the DER dynamics while retaining a low-dimensional actuation mapping. Based on this formulation, we develop a feedforward controller for the loaded equilibrium regulation and a feedback controller for compensating residual configuration errors. Experimental validation on a two-segment pneumatic soft robot demonstrates that the proposed feedforward controller achieves mean position errors below 1 cm in configurations where PCC-based control exhibits substantial errors. Incorporating feedback further reduces steady-state errors across all four tested configurations, with improvements of up to 48.3%. To the best of our knowledge, this is the first DER-based feedback control framework with theoretical stability guarantees for full-configuration regulation of underactuated soft manipulators under external loading.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 软体机器人具有高度可变形性，并对外部载荷表现出良好的顺应性，这使得精确建模与控制极具挑战性。许多现有的控制导向模型依赖分段恒定曲率（PCC）假设以降低计算复杂度。然而，大多数软体机器人在非PCC载荷（如重力）下工作。更高保真度的方法，如Cosserat杆模型，能够捕捉这些变形，但通常需要计算密集的数值求解。为解决这一权衡问题，本文提出了一种基于离散弹性杆（DER）公式的欠驱动软体机器人载荷感知建模与控制框架。该框架将外部载荷显式纳入DER动力学，同时保留低维驱动映射。基于该公式，我们开发了一种用于载荷平衡调节的前馈控制器，以及一种用于补偿残余构型误差的反馈控制器。在双段气动软体机器人上的实验验证表明，在PCC控制表现出显著误差的构型下，所提出的前馈控制器实现了平均位置误差低于1厘米。加入反馈后，所有四种测试构型的稳态误差进一步降低，最大改善达48.3%。据我们所知，这是首个基于DER且具有理论稳定性保证的反馈控制框架，用于欠驱动软体机械臂在外部载荷下的全构型调节。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: Presents a loading-aware modeling and control framework for underactuated soft manipulators using Discrete Elastic Rod dynamics, with feedforward equilibrium control and feedback compensation that outperform PCC-based control on a two-segment pneumatic robot.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 提出基于离散弹性杆动力学的欠驱动软体机械臂负载感知建模与控制框架，结合前馈与反馈控制，在双段气动软体机器人上优于常曲率模型控制。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.44085v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Beibei Liu, Akua K. Dickson, Andrew P. Sabelhaus</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.1, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">MedJev-U: Uncertainty Guided Jev Paradigm for Typed Visual Judgment in Medical Segmentation</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> In promptable medical image segmentation, different box prompts for the same target can yield several plausible masks. Even the best of these masks may fall short of a predefined quality criterion. Scoring each mask independently overlooks differences among predictions, and a single quality estimate does not specify how likely a mask is to meet the criterion. We propose MedJev-U, which adapts the Jev paradigm to mask selection and quality assessment through uncertainty-guided typed visual judgment. Given a fixed set of masks from the frozen Medical Segment Anything Model (MedSAM), we use disagreement among predictions as a cue to uncertainty. For mask selection (Choice), disagreement-guided pairwise refinement uses signed differences between predictions to pool visual features and update the candidate ranking. A shared quality head combines visual features with candidate-wise disagreement descriptors to estimate a quality distribution for each mask. The estimated Dice coefficient (Score) and the probability of meeting the quality criterion (Noul) jointly determine whether to accept the mask selected by Choice. Across four datasets spanning computed tomography, ultrasound, endoscopy, and optical coherence tomography, MedJev-U improves selected-mask Dice by 1.56--8.16 percentage points over MedSAM's native score selection on identical candidate pools. The full ranking model improves Dice by 1.30--2.21 percentage points over Pointer-only scoring. Adding disagreement descriptors improves qualification AUROC on all four datasets and reduces mean expected calibration error by approximately 11\% for Choice after pairwise refinement and 13\% for Noul. At matched coverage, MedJev-U reduces the proportion of accepted masks that fall below the quality threshold by 0.57--2.55 percentage points compared with a score-only policy.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> 在可提示的医学图像分割中，针对同一目标的不同框提示可能产生多个合理的掩膜。即使这些掩膜中最佳的一个也可能达不到预定义的质量标准。独立地对每个掩膜进行评分会忽略预测之间的差异，而单一的质量估计也无法说明掩膜满足该标准的可能性。我们提出MedJev-U，它通过不确定性引导的典型视觉判断，将Jev范式适配到掩膜选择与质量评估中。给定来自冻结的医学分割一切模型（MedSAM）的一组固定掩膜，我们利用预测之间的不一致性作为不确定性的线索。对于掩膜选择（Choice），不一致性引导的成对细化利用预测之间的符号差异来汇集视觉特征并更新候选排序。共享的质量头将视觉特征与逐候选的不一致性描述符相结合，以估计每个掩膜的质量分布。估计的Dice系数（Score）和满足质量标准的概率（Noul）共同决定是否接受Choice所选出的掩膜。在涵盖计算机断层扫描、超声、内窥镜和光学相干断层扫描的四个数据集上，在相同的候选池中，MedJev-U相比MedSAM的原生评分选择，将所选掩膜的Dice提高了1.56至8.16个百分点。完整排序模型相比仅使用Pointer的评分，将Dice提高了1.30至2.21个百分点。添加不一致性描述符在全部四个数据集上提升了资格AUROC，并在成对细化后将Choice的平均期望校准误差降低了约11%，将Noul降低了约13%。在匹配覆盖率下，与仅使用评分的策略相比，MedJev-U将低于质量阈值的已接受掩膜比例降低了0.57至2.55个百分点。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: MedJev-U enhances promptable medical image segmentation by using disagreement among candidate masks from MedSAM to guide mask selection and quality assessment, estimating both Dice scores and the probability of meeting a quality threshold across CT, ultrasound, endoscopy, and OCT datasets.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: MedJev-U 利用 MedSAM 候选掩码之间的预测分歧来引导掩码选择与质量评估，同时估计 Dice 分数和达到质量阈值的概率，并在 CT、超声、内镜和 OCT 数据集上验证了效果。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star-half-alt"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.44859v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Zhiqin Zhu, Kaixiang Li, Guanqiu Qi, Yu Liu, Ling Huang, Ke Zou</p>
+            
+        </motion.div>
+        
+        <motion.div
+            initial="{ opacity: 0, y: 50, scale: 0.9 }"
+            whileInView="{ opacity: 1, y: 0, scale: 1 }"
+            viewport="{ once: true, amount: 0.2 }" /* Trigger when 20% is visible */
+            transition="{ duration: 0.5, delay: 0.15000000000000002, ease: 'easeOut' }"  
+            class="bento-item"
+            data-motion-element
+        >
+            <h2 class="paper-title">An Entity-Criterion-Action graph for cross-specialty SGLT2 inhibitor guidance: knowledge representation and clinical decision support</h2>
+            <p class="paper-summary"><strong>Abstract (English):</strong> Objective. To represent SGLT2 inhibitor prescribing recommendations from Chinese and international guidance as a computable, provenance-preserving Entity-Criterion-Action (ECA) graph, and to test whether an ECA graph-based computer-interpretable guideline (GCIG) with deterministic rule execution yields reliable patient-level prescribing decisions. Methods. Recommendations from 21 Chinese and 4 international guidance documents were converted into a graph linking clinical entities, patient-state criteria, prescribing actions, and provenance. Cross-guideline differences were analysed within the complete graph. Patient-level evaluation compared GCIG with RAG and LLM-only reasoning across 9 language-model backbones, using 92 real-world decision instances from 77 patients and 36 clinical vignettes. Results. The graph comprised 795 nodes (118 clinical entities, 191 decision criteria, 486 action-bearing rules) and 1,860 typed edges. Cross-guideline analysis revealed marked fragmentation of medication safety knowledge across sources (30 clinical scenarios, none fully covered by a single document) and context-dependent renal prescribing boundaries across indications, treatment states, and regimens. On the real-world instances, GCIG produced 4-12 errors per backbone, compared with 6-42 for LLM-only reasoning and 6-43 for RAG, reducing total errors across all 9 backbones. On the vignettes (324 evaluations per approach), error rates were 7.7% for GCIG, 20.4% for RAG, and 29.3% for LLM-only reasoning; GCIG outperformed both comparators in 8 of 9 backbones. Conclusion. A provenance-preserving ECA graph supports cross-guideline comparison and stable patient-level prescribing decisions. Executing guideline logic deterministically within GCIG rather than inside the language model reduced dependence on model scale while localising residual errors to patient-fact extraction and rule coverage.</p>
+            
+            <p class="paper-summary" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(226, 232, 240, 0.5);"><strong>摘要（中文）:</strong> **摘要。** 目的。将中国和国际指南中的SGLT2抑制剂处方建议表示为一个可计算、保留来源的实体-标准-行动（ECA）图，并测试基于ECA图的计算机可解释指南（GCIG）在确定性规则执行下能否产生可靠的患者层面处方决策。方法。将21份中国指南文件和4份国际指南文件中的建议转换为一个图，该图连接临床实体、患者状态标准、处方行动和来源。在完整图中分析了跨指南差异。患者层面评估将GCIG与RAG和仅LLM推理在9个语言模型骨干上进行对比，使用了来自77名患者的92个真实世界决策实例和36个临床情景。结果。该图包含795个节点（118个临床实体、191个决策标准、486个携带行动规则）和1，860条类型化边。跨指南分析揭示了药物安全知识在不同来源间的显著碎片化（30个临床情景，没有单一文档完整覆盖），以及跨适应证、治疗状态和用药方案的背景依赖性肾功能处方边界。在真实世界实例上，GCIG在每个骨干上产生4-12个错误，而仅LLM推理为6-42个错误，RAG为6-43个错误，在全部9个骨干上减少了总错误。在情景测试中（每种方法324次评估），GCIG的错误率为7.7%，RAG为20.4%，仅LLM推理为29.3%；在9个骨干中，GCIG在8个上优于两个对照方法。结论。保留来源的ECA图支持跨指南比较和稳定的患者层面处方决策。在GCIG内确定性地执行指南逻辑而非在语言模型内部执行，降低了对模型规模的依赖，同时将残余错误定位到患者事实提取和规则覆盖上。</p>
+            
+            
+            <p class="paper-tldr"><strong>TLDR</strong>: The paper presents an Entity-Criterion-Action graph that encodes SGLT2 inhibitor prescribing recommendations from 21 Chinese and 4 international guidance documents, and evaluates a deterministic graph-based clinical decision support system against RAG/LLM-only reasoning. It reports fewer prescribing errors and more stable decisions across nine LLM backbones.</p>
+            
+            
+            <p class="paper-tldr"><strong>简要说明</strong>: 该论文构建了保留来源的实体-标准-动作（ECA）图，将SGLT2抑制剂处方建议转化为可计算规则；与RAG和纯LLM推理相比，基于图的确定性临床决策支持在患者层面错误更少且更稳定。</p>
+            
+
+            
+            
+            <div class="paper-sub-ratings" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 5px; font-size: 0.8em;">
+                
+                <div class="rating-item">
+                    <span class="rating-label">Relevance:</span>
+                    
+                    <i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(2/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Novelty:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(6/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Clarity:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(8/10)</span>
+                </div>
+                
+                
+                <div class="rating-item">
+                    <span class="rating-label">Potential Impact:</span>
+                    
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+                    <span class="text-xs text-gray-500 ml-1">(7/10)</span>
+                </div>
+                
+            </div>
+            
+            
+
+            
+            <div class="paper-rating">
+                <span class="rating-label" style="color: #000; font-weight: bold;">Overall:</span>
+                
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="fas fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                    
+                        <i class="far fa-star"></i>
+                    
+                
+                <span class="text-xs text-gray-500 ml-1">(4/10)</span>
+            </div>
+            
+
+            <a href="http://arxiv.org/abs/2612.44854v1" target="_blank" class="paper-link">
+                <i class="fas fa-file-pdf mr-1"></i> Read Paper (PDF)
+            </a>
+            
+            <p class="paper-authors">Authors: Shiyao Xie, Pengwei Shao, Xiantong Zou, Ziyue Zhang, Yundongxu Xiao, Xiaoyu Sun, Jian Du</p>
+            
+        </motion.div>
+        
+    </div>
+
+    <footer class="footer">
+        Generated on 2026-12-30 09:20:07 UTC. Powered by <a href="https://github.com/scpsyl" target="_blank">scpsyl</a>.
+    </footer>
+
+</body>
+</html>
